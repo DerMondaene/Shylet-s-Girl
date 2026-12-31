@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystic Ndebele Name Ball — For Shylet &amp; Baby</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       RETRO 1980s AESTHETIC & CUSTOM KEYFRAMES
+    ===================================================================== */
+    :root {
+      --ball-size: min(82vw, 390px);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #12091c;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(99, 52, 168, 0.28) 0%, rgba(28, 12, 46, 0.85) 55%, #0c0514 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f4eefc;
+    }
+
+    .font-retro {
+      font-family: 'Righteous', cursive;
+    }
+
+    .font-toy {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Subtle 1980s perspective grid at the bottom */
+    .retro-grid {
+      position: fixed;
+      bottom: 0;
+      left: -50%;
+      width: 200%;
+      height: 44vh;
+      background-image:
+        linear-gradient(to right, rgba(236, 72, 153, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+      background-size: 46px 36px;
+      transform: perspective(380px) rotateX(62deg);
+      transform-origin: center top;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.25) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.25) 100%);
+    }
+
+    /* Glossy Magic 8-Ball Plastic Sphere */
+    .magic-ball {
+      width: var(--ball-size);
+      height: var(--ball-size);
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 18%, transparent 38%),
+        radial-gradient(circle at 68% 78%, rgba(92, 62, 145, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 35% 32%, #2a2a35 0%, #111117 48%, #040406 88%, #000000 100%);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        0 0 80px rgba(56, 189, 248, 0.12),
+        inset -16px -22px 44px rgba(0, 0, 0, 0.92),
+        inset 12px 14px 32px rgba(255, 255, 255, 0.10);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .magic-ball:hover {
+      box-shadow:
+        0 32px 68px rgba(0, 0, 0, 0.85),
+        0 0 95px rgba(96, 165, 250, 0.20),
+        inset -16px -22px 44px rgba(0, 0, 0, 0.92),
+        inset 12px 14px 32px rgba(255, 255, 255, 0.13);
+    }
+
+    .magic-ball:active {
+      transform: scale(0.985);
+    }
+
+    /* Specular studio highlight on top-left of sphere */
+    .ball-gloss {
+      position: absolute;
+      top: 9%;
+      left: 16%;
+      width: 34%;
+      height: 18%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.0) 100%);
+      transform: rotate(-28deg);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* Recessed circular viewing window bezel */
+    .window-bezel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58%;
+      height: 58%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(145deg, #050507 0%, #2c2c38 52%, #09090d 100%);
+      box-shadow:
+        inset 0 6px 14px rgba(0, 0, 0, 0.95),
+        0 2px 4px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Deep indigo liquid interior */
+    .liquid-window {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #132568 0%, #09133a 58%, #030616 100%);
+      box-shadow:
+        inset 0 12px 26px rgba(0, 0, 0, 0.9),
+        inset 0 0 18px rgba(37, 99, 235, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Swirling liquid wave layers */
+    .liquid-swirl {
+      position: absolute;
+      inset: -35%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 70% 65%, rgba(79, 70, 229, 0.28) 0%, transparent 48%),
+        conic-gradient(from 0deg, transparent, rgba(37, 99, 235, 0.22), transparent 35%, rgba(96, 165, 250, 0.18), transparent 70%);
+      animation: swirlIdle 14s linear infinite;
+      pointer-events: none;
+    }
+
+    .is-shaking .liquid-swirl {
+      animation: swirlFast 0.9s linear infinite;
+      opacity: 1;
+    }
+
+    @keyframes swirlIdle {
+      from { transform: rotate(0deg) scale(1); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes swirlFast {
+      from { transform: rotate(0deg) scale(1.12); }
+      to { transform: rotate(360deg) scale(1.12); }
+    }
+
+    /* Expanding ripple rings on shake */
+    .ripple-ring {
+      position: absolute;
+      width: 24%;
+      height: 24%;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 211, 252, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ripple-active {
+      animation: rippleExpand 1.3s ease-out forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: scale(0.4); opacity: 0.75; }
+      100% { transform: scale(4.8); opacity: 0; }
+    }
+
+    /* Floating bubbles inside liquid */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85), rgba(125, 211, 252, 0.28) 60%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        transform: translateY(18px) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-95px) translateX(var(--drift, 8px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Physical ball shaking animation */
+    .shake-animation {
+      animation: ballShake 1.15s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes ballShake {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      10%  { transform: translate(-18px, -10px) rotate(-5deg); }
+      20%  { transform: translate(20px, 12px) rotate(6deg); }
+      30%  { transform: translate(-22px, 6px) rotate(-6deg); }
+      40%  { transform: translate(18px, -14px) rotate(5deg); }
+      50%  { transform: translate(-14px, 12px) rotate(-4deg); }
+      60%  { transform: translate(12px, -8px) rotate(3deg); }
+      72%  { transform: translate(-8px, 6px) rotate(-2deg); }
+      84%  { transform: translate(5px, -4px) rotate(1.5deg); }
+      92%  { transform: translate(-2px, 2px) rotate(-0.5deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    /* Classic 3D Blue Icosahedron Triangle Die */
+    .die-wrapper {
+      position: relative;
+      width: 78%;
+      height: 78%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease, filter 1.1s ease;
+    }
+
+    .die-floating {
+      animation: dieBob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes dieBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1.2deg); }
+    }
+
+    .die-submerged {
+      opacity: 0.12;
+      transform: scale(0.72) rotate(-18deg) translateY(14px);
+      filter: blur(8px);
+    }
+
+    .die-emerge {
+      animation: emergeFromWaves 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes emergeFromWaves {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(18px) scale(0.84) rotate(-8deg);
+      }
+      55% {
+        opacity: 0.85;
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Etymology wave-reveal animation */
+    .wave-text-hidden {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(14px);
+    }
+
+    .wave-text-reveal {
+      animation: textEmerge 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes textEmerge {
+      0% {
+        opacity: 0;
+        filter: blur(9px);
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    /* Tactile 1980s Chunky Slider Switch */
+    .retro-switch-track {
+      background: linear-gradient(180deg, #160c24 0%, #2a1842 100%);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .retro-switch-thumb {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.28s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Retro 80s Shake Button */
+    .shake-btn {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 52%, #be185d 100%);
+      box-shadow:
+        0 6px 0 #831843,
+        0 12px 28px rgba(219, 39, 119, 0.42),
+        inset 0 2px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .shake-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .shake-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #831843,
+        0 6px 16px rgba(219, 39, 119, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Prominent Favorite Toggle Button */
+    .fav-action-btn {
+      background: linear-gradient(180deg, rgba(30, 41, 82, 0.92) 0%, rgba(17, 24, 54, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 6px 0 #0f172a,
+        0 10px 22px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .fav-action-btn:hover:not(:disabled) {
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fef08a;
+    }
+
+    .fav-action-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #0f172a,
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .fav-action-btn.is-saved {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      border-color: #fef08a;
+      color: #1e1b4b;
+      box-shadow:
+        0 6px 0 #854d0e,
+        0 0 24px rgba(250, 204, 21, 0.48),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .fav-action-btn.is-saved:active:not(:disabled) {
+      box-shadow:
+        0 2px 0 #854d0e,
+        0 0 16px rgba(250, 204, 21, 0.38),
+        inset 0 2px 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .fav-action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 0 3px 0 #0f172a;
+    }
+
+    /* Toast notification */
+    #favToast {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Glassy dark blue etymology plaque */
+    .mystic-plaque {
+      background: linear-gradient(160deg, rgba(16, 33, 88, 0.78) 0%, rgba(8, 17, 48, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    }
+
+    /* Scrollbar styling for history drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(96, 165, 250, 0.45);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-start px-4 py-6 sm:py-8">
+
+  <!-- Retro 1980s Synth Grid Background -->
+  <div class="retro-grid" aria-hidden="true"></div>
+
+  <!-- Ambient Top Stars / Sparkles -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-40" aria-hidden="true"
+       style="background-image: radial-gradient(1.5px 1.5px at 14% 18%, #e0f2fe 80%, transparent), radial-gradient(1.5px 1.5px at 84% 14%, #fbcfe8 80%, transparent), radial-gradient(1px 1px at 26% 42%, #bae6fd 80%, transparent), radial-gradient(1.5px 1.5px at 76% 36%, #ddd6fe 80%, transparent), radial-gradient(1px 1px at 52% 10%, #fde68a 80%, transparent);">
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 w-full max-w-lg flex flex-col items-center">
+
+    <!-- Header & Sound Toggle -->
+    <header class="w-full flex flex-col items-center text-center mb-5 relative">
+      <button id="muteBtn"
+              type="button"
+              aria-label="Toggle sound effects"
+              title="Toggle Sound"
+              class="absolute right-0 top-0 p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sky-200 transition active:scale-95">
+        <!-- Sound On Icon -->
+        <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+        </svg>
+        <!-- Sound Off Icon -->
+        <svg id="soundOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+        </svg>
+      </button>
+
+      <h1 class="font-retro text-3xl sm:text-4xl tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-sky-100 via-sky-300 to-indigo-400 drop-shadow-[0_3px_10px_rgba(56,189,248,0.35)] px-8">
+        Mystic Ndebele Name Ball
+      </h1>
+      <p class="font-toy text-base sm:text-lg text-pink-200/95 mt-1 tracking-wide flex items-center gap-2">
+        <span>✨</span>
+        <span>For Shylet &amp; Baby</span>
+        <span>✨</span>
+      </p>
+    </header>
+
+    <!-- Tactile 1980s Gender Toggle Switch -->
+    <div class="w-full max-w-xs mb-6">
+      <div role="tablist" aria-label="Select baby gender"
+           class="retro-switch-track relative grid grid-cols-2 rounded-full p-1.5 border border-white/15">
+        <div id="switchThumb"
+             class="retro-switch-thumb absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-gradient-to-b from-sky-400 to-blue-600">
+        </div>
+        <button id="btnBoy"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="relative z-10 py-2.5 px-3 rounded-full text-sm font-toy font-semibold text-white transition-colors flex items-center justify-center gap-1.5">
+          <span>Boy</span>
+          <span class="text-xs opacity-85">(Umfana)</span>
+        </button>
+        <button id="btnGirl"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="relative z-10 py-2.5 px-3 rounded-full text-sm font-toy font-semibold text-purple-200/80 transition-colors flex items-center justify-center gap-1.5">
+          <span>Girl</span>
+          <span class="text-xs opacity-85">(Intombazana)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Magic 8-Ball Sphere -->
+    <div class="relative flex items-center justify-center mb-6">
+      <div id="magicBall" class="magic-ball" role="button" tabindex="0" aria-label="Shake the Mystic Ndebele Name Ball">
+        <!-- Studio reflection highlight -->
+        <div class="ball-gloss" aria-hidden="true"></div>
+
+        <!-- Circular Recessed Viewing Window -->
+        <div class="window-bezel">
+          <div id="liquidWindow" class="liquid-window">
+            <!-- Swirling Indigo Liquid Layer -->
+            <div class="liquid-swirl" aria-hidden="true"></div>
+
+            <!-- Expanding Ripple Rings -->
+            <div id="ripple1" class="ripple-ring" aria-hidden="true"></div>
+            <div id="ripple2" class="ripple-ring" aria-hidden="true"></div>
+
+            <!-- Floating Bubbles Container -->
+            <div id="bubblesContainer" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Floating 3D Blue Icosahedron Triangle Die -->
+            <div id="dieWrapper" class="die-wrapper die-floating">
+              <svg viewBox="0 0 200 180" class="w-full h-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" aria-hidden="true">
+                <defs>
+                  <linearGradient id="triBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b82f6" />
+                    <stop offset="48%" stop-color="#1d4ed8" />
+                    <stop offset="100%" stop-color="#172554" />
+                  </linearGradient>
+                  <linearGradient id="triInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#1e40af" />
+                    <stop offset="100%" stop-color="#0b1640" />
+                  </linearGradient>
+                  <linearGradient id="triHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(191,219,254,0.45)" />
+                    <stop offset="100%" stop-color="rgba(59,130,246,0)" />
+                  </linearGradient>
+                </defs>
+                <!-- Outer beveled triangle -->
+                <polygon points="100,8 192,168 8,168"
+                         fill="url(#triBase)"
+                         stroke="#60a5fa"
+                         stroke-width="2"
+                         stroke-linejoin="round" />
+                <!-- Top-left bevel sheen -->
+                <polygon points="100,12 100,32 24,162 12,165"
+                         fill="url(#triHighlight)" />
+                <!-- Recessed inner triangle face -->
+                <polygon points="100,26 172,154 28,154"
+                         fill="url(#triInner)"
+                         stroke="rgba(147,197,253,0.35)"
+                         stroke-width="1.5"
+                         stroke-linejoin="round" />
+              </svg>
+              <!-- Name overlay centered inside the blue triangle -->
+              <div class="absolute inset-0 flex items-center justify-center pt-[26%] px-[20%] pointer-events-none">
+                <span id="dieNameText"
+                      class="font-retro text-center uppercase tracking-wider text-sky-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] leading-tight break-words"
+                      style="font-size: clamp(0.88rem, 3.8vw, 1.16rem);">
+                  SHAKE
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Shake & Prominent Favorite Controls -->
+    <div class="w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-6">
+      <button id="shakeBtn"
+              type="button"
+              class="shake-btn flex-1 py-3.5 px-6 rounded-2xl font-toy font-bold text-lg text-white tracking-wide flex items-center justify-center gap-2.5">
+        <span>🔮</span>
+        <span>Shake the Ball</span>
+      </button>
+
+      <button id="mainFavBtn"
+              type="button"
+              disabled
+              aria-pressed="false"
+              aria-label="Save current name as favorite"
+              class="fav-action-btn py-3.5 px-5 rounded-2xl font-toy font-bold text-base text-sky-100 tracking-wide flex items-center justify-center gap-2 whitespace-nowrap">
+        <svg id="mainFavIcon" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"></path>
+        </svg>
+        <span id="mainFavLabel">Save as Favorite</span>
+      </button>
+    </div>
+
+    <!-- Mystic Translucent Blue-Glass Etymology Card -->
+    <section id="etymologyCard"
+             aria-live="polite"
+             class="mystic-plaque w-full rounded-3xl p-5 sm:p-6 mb-5 transition-all">
+      <div id="etymologyContent" class="space-y-3">
+        <!-- Header row: Name + Favorite Button + Gender Badge -->
+        <div class="flex items-center justify-between gap-3 border-b border-sky-300/20 pb-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <h2 id="cardName" class="font-retro text-2xl sm:text-3xl text-sky-100 tracking-wide truncate">
+              Ask the Waves
+            </h2>
+            <button id="favBtn"
+                    type="button"
+                    aria-label="Save name to favorites"
+                    title="Save to Favorites"
+                    class="hidden shrink-0 p-1.5 rounded-full bg-white/5 hover:bg-pink-500/20 border border-white/10 text-pink-200/70 hover:text-pink-300 transition active:scale-90">
+              <svg id="favIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+          <span id="cardBadge"
+                class="shrink-0 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30">
+            Umfana · Boy
+          </span>
+        </div>
+
+        <!-- isiZulu / Nzulu Etymology -->
+        <div class="space-y-1">
+          <p class="text-xs font-bold uppercase tracking-widest text-sky-300/90">
+            isiZulu / Nzulu:
+          </p>
+          <p id="cardZulu" class="text-sm sm:text-base text-sky-50/95 leading-relaxed">
+            Nyikinya ibhola ukuthi uveze igama lesiNdebele elikhethekile nencazelo yalo evela emagagasini.
+          </p>
+        </div>
+
+        <!-- English Etymology -->
+        <div class="space-y-1 pt-1">
+          <p class="text-xs font-bold uppercase tracking-widest text-pink-300/90">
+            English:
+          </p>
+          <p id="cardEnglish" class="text-sm sm:text-base text-purple-100/90 leading-relaxed">
+            Tap the glowing sphere or press “Shake the Ball” to summon a traditional Ndebele baby name and its meaning from the swirling waves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Shake History, Favorites & Browse Footer -->
+    <footer class="w-full flex flex-col items-center">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 px-1 mb-2.5">
+        <span id="poolCounter" class="text-xs text-sky-200/80 font-medium">
+          200 Boy &amp; 200 Girl names · <span id="discoveredCount" class="text-sky-300 font-semibold">0/200</span> discovered
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button id="browseBtn"
+                  type="button"
+                  class="text-xs font-semibold text-sky-200 hover:text-white transition flex items-center gap-1 py-1 px-2.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/25">
+            <span>Browse All 400</span>
+          </button>
+          <button id="favToggleBtn"
+                  type="button"
+                  class="text-xs font-semibold text-pink-200 hover:text-pink-100 transition flex items-center gap-1 py-1 px-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
+            <span>Saved</span>
+            <span id="favCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-pink-500/35 text-pink-100 text-[11px]">0</span>
+          </button>
+          <button id="historyToggleBtn"
+                  type="button"
+                  class="text-xs font-semibold text-purple-200 hover:text-white transition flex items-center gap-1 py-1 px-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
+            <span>History</span>
+            <span id="historyCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-purple-500/35 text-purple-100 text-[11px]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Favorites Panel -->
+      <div id="favPanel"
+           class="hidden w-full rounded-2xl bg-[#180d2c]/85 border border-pink-400/25 p-3.5 max-h-52 overflow-y-auto mb-2.5">
+        <div id="favList" class="space-y-2 text-sm text-sky-100/90">
+          <p class="text-xs text-pink-200/60 text-center py-2">No saved favorites yet — tap the heart on any revealed name!</p>
+        </div>
+      </div>
+
+      <!-- History Panel -->
+      <div id="historyPanel"
+           class="hidden w-full rounded-2xl bg-[#0b1333]/80 border border-sky-400/20 p-3.5 max-h-52 overflow-y-auto">
+        <div id="historyList" class="space-y-2 text-sm text-sky-100/90">
+          <p class="text-xs text-sky-200/60 text-center py-2">No shakes yet — give the ball a shake!</p>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-purple-200/45 text-center mt-5">
+        Made with love for Shylet · Celebrating Nguni / isiNdebele heritage
+      </p>
+    </footer>
+  </main>
+
+  <!-- Search & Browse All 400 Names Modal -->
+  <div id="browseModal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="browseModalTitle"
+       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="mystic-plaque w-full max-w-2xl max-h-[85vh] rounded-3xl flex flex-col overflow-hidden border border-sky-300/30">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-sky-300/20">
+        <div>
+          <h2 id="browseModalTitle" class="font-retro text-xl sm:text-2xl text-sky-100">
+            Browse All 400 Ndebele Names
+          </h2>
+          <p class="text-xs text-sky-200/75 mt-0.5">
+            200 Boy (Umfana) &amp; 200 Girl (Intombazana) · Sorted A–Z
+          </p>
+        </div>
+        <button id="closeBrowseBtn"
+                type="button"
+                aria-label="Close browse modal"
+                class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-sky-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter Tabs & Search Input -->
+      <div class="px-5 py-3 border-b border-sky-300/15 flex flex-col sm:flex-row gap-2.5">
+        <div class="flex rounded-full bg-[#091233] p-1 border border-sky-300/20 shrink-0">
+          <button id="browseTabBoy" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-white transition">
+            Boys (200)
+          </button>
+          <button id="browseTabGirl" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200/75 hover:text-white transition">
+            Girls (200)
+          </button>
+        </div>
+        <input id="browseSearchInput"
+               type="search"
+               placeholder="Search name or meaning (e.g. joy, rain, hope)..."
+               class="w-full px-4 py-1.5 rounded-full bg-[#091233] border border-sky-300/25 text-sm text-sky-50 placeholder-sky-300/45 focus:outline-none focus:border-sky-400" />
+      </div>
+
+      <!-- Scrollable List -->
+      <div id="browseList" class="p-5 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Brief Toast Notification -->
+  <div id="favToast"
+       role="status"
+       aria-live="polite"
+       class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 z-[60] px-4 py-2.5 rounded-full bg-[#1e1b4b]/95 border border-yellow-300/50 text-yellow-100 text-sm font-toy font-semibold shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2">
+    <span id="favToastText">Saved to Favorites!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CURATED TRADITIONAL NDEBELE BABY NAME DATABASE
+    // (200 Boy / Umfana & 200 Girl / Intombazana names with isiZulu & English)
+    // =========================================================================
+    const NAMES_DB = {
+      boy: [
+        { name: "Andile", zulu: "Lisukela ku-'ukwanda', lisho 'bandile' noma 'bandisiwe' njengesibusiso emndenini.", english: "From 'ukwanda' (to increase/multiply). Means 'they have increased' — celebrating family growth." },
+        { name: "Anele", zulu: "Lisukela ku-'ukwanela', lisho 'kwanele' noma 'siyaneliseka ngesipho sethu'.", english: "From 'anela' (to be enough). Expresses gratitude and completeness in the family." },
+        { name: "Bafana", zulu: "Lisho 'abafana'; igama elihlonipha ubungane, ubuzalwane namandla obufana.", english: "Means 'boys'. A classic Nguni name celebrating brotherhood and youthful vitality." },
+        { name: "Banda", zulu: "Lisho 'ukubanda' noma 'ukuthula'; umoya opholile nokuba nesineke.", english: "Associated with coolness, calm, and composure under pressure." },
+        { name: "Bhekinkosi", zulu: "Lihlanganisa 'bheka' no-'iNkosi', lisho 'bheka kuNkulunkulu noma eNkosini'.", english: "Means 'look to the Lord/King' — a name of faith, trust, and steady guidance." },
+        { name: "Bhekisisa", zulu: "Lisho 'ukubhekisisa kahle'; umuntu onokuqonda, ubuhlakani nokuqaphela.", english: "Means 'look carefully' or 'be observant'. Honors wisdom and discernment." },
+        { name: "Bhekithemba", zulu: "Lisho 'bheka ithemba' — ukulindela okuhle nokungapheli mandla.", english: "Means 'look to hope'. Encourages optimism and steadfast faith." },
+        { name: "Bhekizizwe", zulu: "Lisho 'bheka izizwe' — umholi obheka futhi ahlanganise abantu.", english: "Means 'look to the nations'. Reflects leadership and broad vision." },
+        { name: "Bhekumuzi", zulu: "Lihlanganisa 'bheka' no-'umuzi', lisho 'umnakekeli wekhaya'.", english: "Means 'guardian of the home' and protector of the family homestead." },
+        { name: "Bhekani", zulu: "Lisho 'bhekani' noma 'qaphelani' — isikhumbuzo sokuhlakanipha.", english: "Means 'look' or 'be watchful'. Celebrates awareness and protection." },
+        { name: "Bongani", zulu: "Lisukela esenzweni esithi 'ukubonga', lisho 'bongani' ngenhliziyo.", english: "From 'ukubonga' (to give thanks). Literally 'be grateful'." },
+        { name: "Bonginkosi", zulu: "Lisho 'bonga iNkosi' — ukubonga okujulile ngesipho sempilo.", english: "Means 'thank the Lord'. A heartfelt expression of gratitude and praise." },
+        { name: "Bongumusa", zulu: "Lisho 'bonga umusa' — ukuqaphela nokwazisa isihawu somusa.", english: "Means 'give thanks for grace and kindness'." },
+        { name: "Buhlebenkosi", zulu: "Lisho 'ubuhle beNkosi' — ukukhazimula nokulunga okuvela phezulu.", english: "Means 'beauty and goodness of the Lord'." },
+        { name: "Busani", zulu: "Lisukela ku-'ukubusa', lisho 'busani ngokuthula nobulungisa'.", english: "From 'ukubusa' (to reign/prosper). Means 'rule wisely' or 'prosper'." },
+        { name: "Butho", zulu: "Lisho 'ibutho' — umvikeli onesibindi oqotho emphakathini.", english: "Means 'warrior' or 'regiment'. Symbolizes courage, discipline, and loyalty." },
+        { name: "Cebile", zulu: "Lisukela ku-'ukuceba', lisho 'ocebile' ngokuhlakanipha noma ngezibusiso.", english: "Means 'wealthy' or 'abundant' in blessings and wisdom." },
+        { name: "Cebolihle", zulu: "Lisho 'icebo elihle' — isinqumo esihle nendlela ekhanyayo.", english: "Means 'good plan' or 'wise counsel'." },
+        { name: "Celani", zulu: "Lisukela ku-'ukucela', lisho 'celani izibusiso ngokuthobeka'.", english: "From 'ukucela' (to ask). Means 'ask humbly' or 'seek blessings'." },
+        { name: "Dalindyebo", zulu: "Lisho 'umdali wokuthokoza' — umuntu oletha umusa ekhaya.", english: "Means 'creator of gladness/peace'." },
+        { name: "Dalisizwe", zulu: "Lisho 'umdali wesizwe' — umuntu owakha isizwe nabantu bakhe.", english: "Means 'builder of the nation'." },
+        { name: "Dalumuzi", zulu: "Lisho 'umdali womuzi' — owakha futhi aqinise ikhaya.", english: "Means 'builder of the home'." },
+        { name: "Delani", zulu: "Lisukela ku-'ukudela', lisho 'delani' — ukuba nesibindi nokuzinikela.", english: "Means 'be satisfied' or 'give wholeheartedly'." },
+        { name: "Dingane", zulu: "Igama lomlando elisho 'odingayo' noma 'osesha indlela entsha'.", english: "Historic Nguni name meaning 'the seeker' or 'the one in need'." },
+        { name: "Dumisani", zulu: "Lisukela ku-'ukudumisa', lisho 'dumisani' ngenhliziyo ethokozile.", english: "From 'ukudumisa' (to praise). Means 'give praise'." },
+        { name: "Dumo", zulu: "Lisho 'udumo' — udumo oluhle nokuhlonipheka phakathi kwabantu.", english: "Means 'fame', 'honor', or 'good reputation'." },
+        { name: "Dumisile", zulu: "Lisho 'udumisile' — uphumelele ngokubonga nangokukholwa.", english: "Means 'has praised' — honoring gratitude and faith." },
+        { name: "Fana", zulu: "Lisho 'umfana' noma 'ofanayo' — igama elifishane elinomusa.", english: "Means 'boy' or 'one who resembles the ancestors'." },
+        { name: "Fanyana", zulu: "Lisho 'umfana omncane' — igama lothando nokunakekela.", english: "Means 'little boy' — a tender term of affection." },
+        { name: "Fikile", zulu: "Lisukela ku-'ukufika', lisho 'ufikile' — isipho sesifikile.", english: "From 'ukufika' (to arrive). Means 'has arrived'." },
+        { name: "Gabhile", zulu: "Lisho 'ozethembayo' futhi oziqhenya ngesizwe sakhe.", english: "Means 'proud and confident in heritage'." },
+        { name: "Gcinani", zulu: "Lisukela ku-'ukugcina', lisho 'gcinani' — ukuvikela nokulondoloza.", english: "From 'ukugcina' (to keep/protect). Means 'preserve' or 'safeguard'." },
+        { name: "Gcina", zulu: "Lisho 'ukugcina' noma 'owokugcina' — umntwana oyisivalo esihle.", english: "Means 'keep safe' or 'the last-born blessing'." },
+        { name: "Gugu", zulu: "Lisho 'igugu' — into eyigugu kakhulu emndenini.", english: "Means 'treasure' or 'precious one'." },
+        { name: "Hlakanipha", zulu: "Lisho 'ukuhlakanipha' — umqondo obukhali nokwenza izinqumo ezinhle.", english: "Means 'be wise' or 'clever'." },
+        { name: "Hlanganani", zulu: "Lisukela ku-'ukuhlangana', lisho 'hlanganani' — ubunye nokubambisana.", english: "From 'ukuhlangana' (to unite). Means 'come together in unity'." },
+        { name: "Hloniphani", zulu: "Lisukela ku-'ukuhlonipha', lisho 'hloniphani' abazali nabantu bonke.", english: "From 'ukuhlonipha' (to respect). Means 'show respect'." },
+        { name: "Hlebani", zulu: "Lisho 'ukuhlenga' noma 'ukusiza abanye' ngobubele.", english: "Associated with helping, rescuing, and supporting others." },
+        { name: "Jabu", zulu: "Isifushaniso sika-Jabulani, lisho 'injabulo'.", english: "Short form of Jabulani, meaning 'joy' or 'happiness'." },
+        { name: "Jabulani", zulu: "Lisukela ku-'ukujabula', lisho 'jabulani nonke' — isimemo sokugubha impilo.", english: "From 'ukujabula' (to be happy). Means 'rejoice'." },
+        { name: "Kabelo", zulu: "Lisho 'isabelo' noma 'isibusiso esabelwe umndeni'.", english: "Means 'gift' or 'divine portion' shared across Southern African cultures." },
+        { name: "Kagiso", zulu: "Lisho 'ukuthula' — ukuzwana nokungabi nampikiswano.", english: "Means 'peace' — cherished widely in Zimbabwe and Southern Africa." },
+        { name: "Khanyani", zulu: "Lisukela ku-'ukukhanya', lisho 'khanyani' — ukuba yisibani.", english: "From 'ukukhanya' (to shine). Means 'shine brightly'." },
+        { name: "Khanyisa", zulu: "Lisho 'ukhanyisa' — oletha ukukhanya ethembeni nasempilweni.", english: "Means 'bring light' or 'illuminate'." },
+        { name: "Khaya", zulu: "Lisho 'ikhaya' — indawo yothando, ukuphepha nokuphumula.", english: "Means 'home' — symbol of warmth, belonging, and shelter." },
+        { name: "Khayelihle", zulu: "Lisho 'ikhaya elihle' — umndeni ogcwele ukuthula.", english: "Means 'beautiful home' or 'blessed household'." },
+        { name: "Khethani", zulu: "Lisukela ku-'ukukhetha', lisho 'khethani okuhle'.", english: "From 'ukukhetha' (to choose). Means 'choose wisely'." },
+        { name: "Khethokuhle", zulu: "Lisho 'ukhetha okuhle' — umuntu olandela indlela elungile.", english: "Means 'the one who chooses good'." },
+        { name: "Khulekani", zulu: "Lisho 'khulekani' noma 'thandazani' ngokuthobeka.", english: "From 'ukukhuleka' (to pray/greet respectfully). Means 'pray'." },
+        { name: "Khulani", zulu: "Lisukela ku-'ukukhula', lisho 'khulani nibe namandla'.", english: "From 'ukukhula' (to grow). Means 'grow strong and prosper'." },
+        { name: "Kuthula", zulu: "Lisho 'ukuthula' — umoya ozolile nokuthula kwenhliziyo.", english: "Means 'peace' and 'tranquility'." },
+        { name: "Langalibalele", zulu: "Lisho 'ilanga libalele' — ukukhanya nokufudumala kwelanga.", english: "Means 'the sun is shining brightly'. A regal historic Nguni name." },
+        { name: "Langa", zulu: "Lisho 'ilanga' — ukukhanya, amandla kanye nempilo.", english: "Means 'sun'. Symbolizes warmth, energy, and life." },
+        { name: "Langalakhe", zulu: "Lisho 'ilanga lakhe' — isikhathi sakhe sokukhanya.", english: "Means 'his sun' or 'his time to shine'." },
+        { name: "Lethabo", zulu: "Lisho 'injabulo' noma 'ukuthokoza okukhulu'.", english: "Means 'happiness' and 'deep joy'." },
+        { name: "Lethokuhle", zulu: "Lisho 'oletha okuhle' — isipho esiletha izibusiso.", english: "Means 'bringer of good things'." },
+        { name: "Lethu", zulu: "Lisho 'elethu' — ithemba noma isipho sethu.", english: "Means 'ours' — affirming the child belongs to a loving community." },
+        { name: "Lindani", zulu: "Lisukela ku-'ukulinda', lisho 'lindani' ngesineke.", english: "From 'ukalinda' (to wait/guard). Means 'wait patiently' or 'stay watchful'." },
+        { name: "Lindokuhle", zulu: "Lisho 'linda okuhle' — ukulindela izibusiso ezizayo.", english: "Means 'await good things' — a name of hopeful expectation." },
+        { name: "Liyema", zulu: "Lisho 'ukuma' noma 'ukuqina' — ukungazamazami.", english: "Means 'stands firm' or 'remains steadfast'." },
+        { name: "Lwandle", zulu: "Lisho 'ulwandle' — ububanzi, ukujula namandla emvelo.", english: "Means 'ocean' or 'sea'. Symbolizes depth and boundless possibility." },
+        { name: "Lwazi", zulu: "Lisukela ku-'ulwazi', lisho ukuhlakanipha nokuqonda okujulile.", english: "From 'ulwazi' (knowledge). Means 'knowledge' and 'wisdom'." },
+        { name: "Lubabalo", zulu: "Lisho 'umusa' noma 'isipho somusa esikhulu'.", english: "Means 'grace' and 'unmerited favor'." },
+        { name: "Luhle", zulu: "Lisho 'okuhle' — ubuhle nokulunga.", english: "Means 'it is good' or 'beautiful'." },
+        { name: "Lukholo", zulu: "Lisho 'ukholo' — ukuqina ekukholweni nasemethembeni.", english: "Means 'faith' and 'conviction'." },
+        { name: "Lulama", zulu: "Lisho 'ukusizakala' noma 'ukululama' — ukuphila nokuthula.", english: "Means 'be healed', 'recover', or 'be gentle'." },
+        { name: "Lungani", zulu: "Lisukela ku-'ukulunga', lisho 'lungani' — yenzani okuhle.", english: "From 'ukulunga' (to be right). Means 'be righteous'." },
+        { name: "Lungelo", zulu: "Lisho 'ilungelo' noma lokho okulungileyo.", english: "Means 'right', 'entitlement', or 'what is just'." },
+        { name: "Luphumo", zulu: "Lisho 'umphumela omuhle' — ukuthula nokuphumula.", english: "Means 'good outcome' or 'rest'." },
+        { name: "Luthando", zulu: "Lisho 'uthando' — inhliziyo egcwele ububele.", english: "Means 'love' — tender affection and compassion." },
+        { name: "Madoda", zulu: "Lisho 'amadoda' — amandla, ubuqhawe nokuhlonipheka.", english: "Means 'men'. Symbolizes maturity, honor, and strength." },
+        { name: "Mandla", zulu: "Lisukela egameni elithi 'amandla', okusho ukuqina.", english: "From 'amandla' (strength/power). Bestows fortitude and courage." },
+        { name: "Mandlenkosi", zulu: "Lisho 'amandla eNkosi' — ukuqina okuvela kuMdali.", english: "Means 'power/strength of the Lord'." },
+        { name: "Manqoba", zulu: "Lisho 'umnqobi' — ophumelelayo ezimeni ezinzima.", english: "Means 'the victor' or 'conqueror'." },
+        { name: "Mbongeni", zulu: "Lisho 'mbongeni' — yazisani umuntu onjengaye.", english: "Means 'thank him' or 'appreciate him'." },
+        { name: "Mduduzi", zulu: "Lisho 'umduduzi' — oletha induduzo nokuthula.", english: "From 'ukududuza' (to comfort). Means 'comforter'." },
+        { name: "Melusi", zulu: "Lisho 'umalusi' — onakekelayo, oholelayo futhi ovikelayo.", english: "Means 'shepherd' — caretaker, guide, and protector." },
+        { name: "Mehluli", zulu: "Lisho 'umehluli' — umahluleli onobulungisa.", english: "Means 'judge' or 'discerner of truth'." },
+        { name: "Mfanelo", zulu: "Lisho 'okufanele' — okwenziwa ngenhlonipho nangeqiniso.", english: "Means 'that which is fitting, proper, and just'." },
+        { name: "Mfanafuthi", zulu: "Lisho 'omunye umfana' — isibusiso esiphindwayo.", english: "Means 'another boy' — celebrating a blessed addition." },
+        { name: "Mgcini", zulu: "Lisho 'umgcini' — umlondolozi wendlela nezimfundiso.", english: "Means 'keeper' or 'guardian of tradition'." },
+        { name: "Mhambi", zulu: "Lisho 'umhambi' — umuntu ohambe amabanga amade.", english: "Means 'traveler' or 'pilgrim'." },
+        { name: "Mkhululi", zulu: "Lisho 'umkhululi' — okhulula abantu ebunzimeni.", english: "Means 'liberator' or 'rescuer'." },
+        { name: "Mkhuseli", zulu: "Lisho 'umkhuseli' — umvikeli womndeni nesizwe.", english: "Means 'protector' and 'defender'." },
+        { name: "Mlandeli", zulu: "Lisho 'umlandeli' — umuntu oqotho olandela okuhle.", english: "Means 'follower' of wisdom and truth." },
+        { name: "Mlondolozi", zulu: "Lisho 'umlondolozi' — ogcina futhi avikele umndeni.", english: "Means 'preserver' and 'caretaker'." },
+        { name: "Mlungisi", zulu: "Lisho 'umlungisi' — olungisa izinto ezephukile.", english: "Means 'fixer', 'restorer', or 'peacemaker'." },
+        { name: "Mncedisi", zulu: "Lisho 'umncedisi' — umsizi okhona lapho kudingeka khona.", english: "Means 'helper' and 'supporter'." },
+        { name: "Mnguni", zulu: "Igama lesizwe elihlonipha izimpande zesiNguni.", english: "Honors the ancient Nguni ancestral lineage." },
+        { name: "Mnikelo", zulu: "Lisho 'umnikelo' — isipho esinikelwe ngokuthobeka.", english: "Means 'offering' or 'gift'." },
+        { name: "Mnotfo", zulu: "Lisho 'umnotho' — ukuchuma nezibusiso eziningi.", english: "Means 'wealth' and 'prosperity'." },
+        { name: "Mpendulo", zulu: "Lisho 'impendulo' — umntwana oyimpendulo yemithandazo.", english: "Means 'answer' — an answer to the family's prayers." },
+        { name: "Mphathisi", zulu: "Lisho 'umphathisi' — umuntu othembiwe ngemfanelo enkulu.", english: "Means 'steward' or 'trusted custodian'." },
+        { name: "Mpho", zulu: "Lisho 'isipho' esivela kuMdali, esithandwa kakhulu eZimbabwe.", english: "Means 'gift' — beloved across Ndebele, Sotho, and Tswana families." },
+        { name: "Mpilwenhle", zulu: "Lisho 'impilo enhle' — ukuphila okugcwele injabulo.", english: "Means 'good life' — a wish for thriving health and joy." },
+        { name: "Mpilo", zulu: "Lisho 'impilo' — isipho sokuphila namandla.", english: "Means 'life' — vibrant vitality and endurance." },
+        { name: "Mpumelelo", zulu: "Lisho 'impumelelo' — ukuphumelela nokuzuza okuhle.", english: "Means 'success' and 'achievement'." },
+        { name: "Msizi", zulu: "Lisho 'umsizi' — omunye oletha usizo nesihawu.", english: "Means 'helper' and 'comforter'." },
+        { name: "Mthabisi", zulu: "Lisho 'umthabisi' — oletha injabulo nokwethaba.", english: "Means 'bringer of happiness'." },
+        { name: "Mthokozisi", zulu: "Lisho 'umuntu oletha intokozo' ezinhliziyweni zomndeni.", english: "Derived from 'thokoza' (rejoice). Means 'bringer of joy'." },
+        { name: "Mthulisi", zulu: "Lisho 'umuntu olethe ukuthula', othulisa izinhliziyo.", english: "From 'thula' (be peaceful). Means 'comforter' or 'pacifier'." },
+        { name: "Mthunzi", zulu: "Lisho 'umthunzi' — indawo yokuphumula nokuvikelwa.", english: "Means 'shade' or 'shelter' — a refuge for others." },
+        { name: "Musa", zulu: "Lisho 'umusa' — isihawu, ububele kanye nothando.", english: "Means 'kindness', 'grace', and 'mercy'." },
+        { name: "Muzikayise", zulu: "Lisho 'umuzi kayise' — igugu lomndeni likayise.", english: "Means 'his father's homestead'." },
+        { name: "Muziwandile", zulu: "Lisho 'umuzi wandile' — ikhaya elibusisiwe futhi elandayo.", english: "Means 'the home has grown/multiplied'." },
+        { name: "Muziwethu", zulu: "Lisho 'umuzi wethu' — ikhaya lethu esilithandayo.", english: "Means 'our home' — honoring family unity." },
+        { name: "Mvuselelo", zulu: "Lisho 'imvuselelo' — ukuvuselelwa kwamandla nethemba.", english: "Means 'revival' and 'renewal'." },
+        { name: "Mzamo", zulu: "Lisho 'umzamo' — ukuzama nokungapheli mandla.", english: "Means 'effort' and 'perseverance'." },
+        { name: "Mzilikazi", zulu: "Igama lenkosi enkulu yamaNdebele; lisho 'indlela enkulu'.", english: "Named after the founding Ndebele king; associated with 'the great path'." },
+        { name: "Mzokhulayo", zulu: "Lisho 'umuzi okhulayo' — intuthuko nokwanda.", english: "Means 'the growing household'." },
+        { name: "Nathi", zulu: "Lisho 'nathi' — okukhombisa ukuthi uMdali unathi.", english: "Short for Nkosinathi; means 'with us'." },
+        { name: "Ndabezinhle", zulu: "Lihlanganisa 'izindaba' no-'ezinhle', lisho 'izindaba ezimnandi'.", english: "Means 'good news' — heralding bright chapters ahead." },
+        { name: "Ndlovu", zulu: "Lisho 'indlovu' — isibongo namandla amakhulu.", english: "Means 'elephant' — iconic Ndebele clan emblem of strength." },
+        { name: "Nduduzo", zulu: "Lisho 'induduzo' — ukuthula nokuphola kwenhliziyo.", english: "Means 'comfort' and 'consolation'." },
+        { name: "Ndumiso", zulu: "Lisho 'indumiso' — ukudumisa nokubonga okukhulu.", english: "Means 'praise' and 'adoration'." },
+        { name: "Neliso", zulu: "Lisho 'neliso' — umuntu obona ngokuhlakanipha.", english: "Means 'with a watchful eye' — perceptive and wise." },
+        { name: "Ngcebo", zulu: "Lisho 'ingcebo' — umcebo wokuhlakanipha nokuchuma.", english: "Means 'wealth' or 'treasure'." },
+        { name: "Ngcobo", zulu: "Isibongo esikhulu esihlonipha isizwe nobuholi.", english: "Respected Nguni clan name symbolizing nobility." },
+        { name: "Nhlakanipho", zulu: "Lisho 'inhlakanipho' — ukuhlakanipha okujulile.", english: "Means 'wisdom' and 'intelligence'." },
+        { name: "Nhlanhla", zulu: "Lisho 'inhlanhla' — ukuba nenhlanhla nezibusiso.", english: "Means 'luck' and 'good fortune'." },
+        { name: "Nhle", zulu: "Lisho 'okuhle' — ubuhle nokulunga.", english: "Means 'good' and 'beautiful'." },
+        { name: "Njabulo", zulu: "Lisho 'injabulo' — ukuthokoza okungapheli.", english: "Means 'joy' and 'happiness'." },
+        { name: "Nkanyiso", zulu: "Lisho 'inkanyiso' — ukukhanya okuqondisa indlela.", english: "Means 'light' and 'enlightenment'." },
+        { name: "Nkanyezi", zulu: "Lisho 'inkanyezi' — isibani esikhanyayo ebusuku.", english: "Means 'star' — shining bright in the night sky." },
+        { name: "Nkosi", zulu: "Lisho 'inkosi' — ubuholi, isithunzi nokuhlonipheka.", english: "Means 'king' or 'lord'." },
+        { name: "Nkosikhona", zulu: "Lisho 'iNkosi ikhona' — isiqinisekiso sokuvikelwa.", english: "Means 'the Lord is present'." },
+        { name: "Nkosinathi", zulu: "Lisho 'iNkosi inathi' — amandla amahle ahamba nathi.", english: "Means 'the Lord is with us'." },
+        { name: "Nkosiyabo", zulu: "Lisho 'inkosi yabo' — umholi wabantu bakhe.", english: "Means 'their king' or 'leader'." },
+        { name: "Nkosiyezi", zulu: "Lisho 'inkosi yezulu' noma 'ubuholi obuphakeme'.", english: "Means 'lord of the heavens'." },
+        { name: "Nkululeko", zulu: "Lisho 'inkululeko' — ukukhululeka nesithunzi.", english: "Means 'freedom' and 'liberty'." },
+        { name: "Nokwazi", zulu: "Lisho 'ulwazi nokuzwisisa' — umuntu oqondayo.", english: "Associated with knowledge and understanding." },
+        { name: "Nqaba", zulu: "Lisho 'inqaba' — isivikelo esiqinile nesingazamazami.", english: "Means 'fortress' or 'stronghold'." },
+        { name: "Nqobani", zulu: "Lisukela ku-'ukunqoba', lisho 'nqobani' — ukuhlula izinselele.", english: "From 'ukunqoba' (to conquer). Means 'be victorious'." },
+        { name: "Nqobile", zulu: "Lisho 'unqobile' — uphumelele ngesibindi.", english: "Means 'has conquered' or 'triumphed'." },
+        { name: "Nqobizitha", zulu: "Lisho 'nqoba izitha' — amandla okuvikela nokunqoba.", english: "Means 'conquer the enemies/challenges'." },
+        { name: "Ntobeko", zulu: "Lisho 'intobeko' — ukuthobeka nokuhlonipha.", english: "Means 'humility' and 'meekness'." },
+        { name: "Ntuthuko", zulu: "Lisho 'intuthuko' — ukuya phambili nokuphumelela.", english: "Means 'progress' and 'development'." },
+        { name: "Ntwenhle", zulu: "Lisho 'into enhle' — umntwana oyisipho esihle.", english: "Means 'a good thing' — a precious gift." },
+        { name: "Nyathi", zulu: "Lisho 'inyathi' — amandla nokungesabi.", english: "Means 'buffalo' — emblem of strength and resilience." },
+        { name: "Phendula", zulu: "Lisho 'ukuphendula' — umntwana oyimpendulo enhle.", english: "Means 'respond' or 'answer'." },
+        { name: "Phakamani", zulu: "Lisukela ku-'ukuphakama', lisho 'phakamani' — ukukhula.", english: "Means 'rise up' or 'be elevated'." },
+        { name: "Phathisani", zulu: "Lisho 'phathisani' — ukunika isithunzi nokubambisana.", english: "Means 'entrust' or 'carry together'." },
+        { name: "Phezulu", zulu: "Lisho 'phezulu' — ukuphumelela nokuphakama.", english: "Means 'up high' or 'elevated'." },
+        { name: "Philani", zulu: "Lisukela ku-'ukuphila', lisho 'philani kahle'.", english: "From 'ukuphila' (to live). Means 'live well' or 'be healthy'." },
+        { name: "Phindani", zulu: "Lisho 'phindani' — ukuphinda okuhle nezibusiso.", english: "Means 'repeat good things'." },
+        { name: "Phumlani", zulu: "Lisukela ku-'ukuphumula', lisho 'phumlani' ngokuthula.", english: "From 'ukuphumula' (to rest). Means 'take rest' or 'be at ease'." },
+        { name: "Phuthumani", zulu: "Lisho 'phuthumani' — ukusiza ngokushesha nangesibindi.", english: "Means 'hasten to help'." },
+        { name: "Qaphela", zulu: "Lisho 'ukuqaphela' — ukuhlakanipha nokuqonda.", english: "Means 'be careful', 'alert', and 'observant'." },
+        { name: "Qhawe", zulu: "Lisho 'iqhawe' — umuntu onesibindi nobuholi.", english: "Means 'hero' or 'champion'." },
+        { name: "Qhawenkosi", zulu: "Lisho 'iqhawe leNkosi' — isibindi esihle.", english: "Means 'hero of the Lord'." },
+        { name: "Qinisani", zulu: "Lisho 'qinisani' — qinani ekwenzeni okuhle.", english: "Means 'be strong and firm'." },
+        { name: "Qondani", zulu: "Lisho 'qondani' — hambani ngendlela eqondile.", english: "Means 'be upright and direct'." },
+        { name: "Sakhile", zulu: "Lisukela ku-'ukwakha', lisho 'sakhile' — sakha ikusasa.", english: "From 'ukwakha' (to build). Means 'we have built'." },
+        { name: "Samkelo", zulu: "Lisho 'ukwamukela' — ukwamukelwa ngenhliziyo ethokozile.", english: "Means 'welcome' or 'acceptance'." },
+        { name: "Sandile", zulu: "Lisukela ku-'ukwanda', lisho 'sandile' — sikhulile.", english: "Means 'we have increased/grown'." },
+        { name: "Sanele", zulu: "Lisukela ku-'ukwanela', lisho 'siyaneliseka'.", english: "From 'anela' (to be enough). Means 'we are fulfilled'." },
+        { name: "Sbonelo", zulu: "Lisho 'isibonelo' — umuntu oyisibonelo esihle.", english: "Means 'good example' or 'role model'." },
+        { name: "Sibusiso", zulu: "Lisukela egameni elithi 'isibusiso', okusho ukubusiswa.", english: "Means 'blessing'." },
+        { name: "Sifiso", zulu: "Lisho 'isifiso' — umntwana oyisifiso senhliziyo.", english: "Means 'wish' or 'heart's desire'." },
+        { name: "Sihlangu", zulu: "Lisho 'isihlangu' — isivikelo emandleni ababi.", english: "Means 'shield' — symbol of defense and protection." },
+        { name: "Sikhulule", zulu: "Lisho 'sikhululiwe' — ukuthula nenkululeko.", english: "Means 'we are free'." },
+        { name: "Sikhumbuzo", zulu: "Lisho 'isikhumbuzo' — inkumbulo enhle yokhokho.", english: "Means 'remembrance' or 'memorial'." },
+        { name: "Sikhulile", zulu: "Lisho 'sikhulile' — ukukhula ngokuhlakanipha.", english: "Means 'we have grown mature'." },
+        { name: "Silindile", zulu: "Lisho 'silindile' — ukubekezela nethemba.", english: "Means 'we waited patiently'." },
+        { name: "Simanga", zulu: "Lisho 'isimanga' — umntwana oyisimanga esihle.", english: "Means 'miracle' or 'wonder'." },
+        { name: "Simphiwe", zulu: "Lisho 'simphiwe' — uMdali usiphile yena.", english: "Means 'we have been given him' — a gift from above." },
+        { name: "Sinenhlanhla", zulu: "Lisho 'sinenhlanhla' — izibusiso eziningi.", english: "Means 'we are fortunate'." },
+        { name: "Sinethemba", zulu: "Lisho 'sinethemba' — ukulindela okuhle.", english: "Means 'we have hope'." },
+        { name: "Siphesihle", zulu: "Lisho 'isipho esihle' — igugu elingenakuqhathaniswa.", english: "Means 'beautiful gift'." },
+        { name: "Sipho", zulu: "Lisho 'isipho' — umntwana othathwa njengesipho esikhulu.", english: "Means 'gift'." },
+        { name: "Siphosethu", zulu: "Lisho 'isipho sethu' — isibusiso somndeni wonke.", english: "Means 'our gift'." },
+        { name: "Siseko", zulu: "Lisho 'isisekelo' — isisekelo esiqinile sekhaya.", english: "Means 'foundation'." },
+        { name: "Sithembiso", zulu: "Lisho 'isithembiso' — umntwana oyisithembiso.", english: "Means 'promise'." },
+        { name: "Siyabonga", zulu: "Lisho 'siyabonga' — ukubonga okujulile.", english: "Means 'we are thankful'." },
+        { name: "Siyanda", zulu: "Lisho 'siyanda' — ukwanda kwezibusiso.", english: "Means 'we are growing/increasing'." },
+        { name: "Sizwe", zulu: "Lisho 'isizwe' — ubunye nesithunzi sabantu.", english: "Means 'nation'." },
+        { name: "Thabani", zulu: "Lisukela ku-'ukwethaba', lisho 'thabani' — jabulani.", english: "Means 'be happy' or 'rejoice'." },
+        { name: "Thabo", zulu: "Lisho injabulo nokwethaba okujulile.", english: "Means 'joy' or 'happiness'." },
+        { name: "Thamsanqa", zulu: "Lisho 'inhlanhla' nezibusiso ezinkulu.", english: "Means 'good luck' and 'blessing'." },
+        { name: "Thandanani", zulu: "Lisho 'thandanani' — uthando phakathi kwabantu.", english: "Means 'love one another'." },
+        { name: "Thandazani", zulu: "Lisho 'thandazani' — ukuthandaza nokubonga.", english: "Means 'pray'." },
+        { name: "Themba", zulu: "Lisukela egameni elithi 'ithemba', okusho ukuthemba.", english: "Means 'hope', 'trust', and 'faith'." },
+        { name: "Thembinkosi", zulu: "Lisho 'themba iNkosi' — ukholo olungapheli.", english: "Means 'trust in the Lord'." },
+        { name: "Thembelihle", zulu: "Lisho 'ithemba elihle' — ikusasa eliqhakazile.", english: "Means 'good hope'." },
+        { name: "Thokozani", zulu: "Lisukela ku-'ukuthokoza', lisho 'thokozani'.", english: "Means 'rejoice' or 'be glad'." },
+        { name: "Tholani", zulu: "Lisho 'tholani' — ukuthola izibusiso.", english: "Means 'receive' or 'find'." },
+        { name: "Thulani", zulu: "Lisukela ku-'ukuthula', lisho 'thulani' — ukuthula.", english: "Means 'be quiet' or 'be peaceful'." },
+        { name: "Thuthuka", zulu: "Lisho 'ukuthuthuka' — ukuya phambili.", english: "Means 'progress' and 'thrive'." },
+        { name: "Velaphi", zulu: "Lisho 'uvelaphi?' — ukumangala ngesipho esihle.", english: "Literally 'where do you come from?' — spoken in wonder." },
+        { name: "Veli", zulu: "Lisho 'ovela' noma 'ozalwa njengesibusiso'.", english: "Short for Velaphi; means 'one who appears/arrives'." },
+        { name: "Vumile", zulu: "Lisukela ku-'ukuvuma', lisho 'uvumile' — ukuvuma okuhle.", english: "Means 'has agreed' or 'accepted'." },
+        { name: "Vusani", zulu: "Lisukela ku-'ukuvusa', lisho 'vusani' ithemba.", english: "Means 'awaken' or 'revive'." },
+        { name: "Vusi", zulu: "Isifushaniso sika-Vusumuzi, lisho 'ovusa ikhaya'.", english: "Short for Vusumuzi; means 'builder/reviver'." },
+        { name: "Vusumuzi", zulu: "Lisho 'vusa umuzi' — umvuseleli wekhaya.", english: "Means 'revive/rebuild the home'." },
+        { name: "Xolani", zulu: "Lisukela ku-'ukuxola', lisho 'xolani' — hlalani ngokuthula.", english: "Means 'be peaceful' or 'forgive'." },
+        { name: "Xolisani", zulu: "Lisho 'xolisani' — ukuthula nokuzwana.", english: "Means 'make peace' or 'console'." },
+        { name: "Zamani", zulu: "Lisukela ku-'ukuzama', lisho 'zamani' ningapheli mandla.", english: "Means 'try' or 'persevere'." },
+        { name: "Zephania", zulu: "Lihlonipha ukuvikelwa nokulondolozwa okuhle.", english: "Traditional biblical-heritage name meaning 'sheltered'." },
+        { name: "Zenzele", zulu: "Lisho 'zenzele' — ukuzimela nokuzakhela.", english: "Means 'do it for yourself' — self-reliance." },
+        { name: "Zibonele", zulu: "Lisho 'zibonele' — ukuqonda nokuzibonela iqiniso.", english: "Means 'see for yourself' — discernment." },
+        { name: "Zikhali", zulu: "Lisho 'izikhali' — amandla okuvikela isizwe.", english: "Means 'weapons' or 'armor' — symbol of protection." },
+        { name: "Zinzi", zulu: "Lisho 'ukuzinza' — ukuma uqine ungazamazami.", english: "Means 'steadfast' and 'grounded'." },
+        { name: "Zwelibanzi", zulu: "Lisho 'izwe elibanzi' — amathuba amaningi.", english: "Means 'wide world' or 'expansive land'." },
+        { name: "Zwelakhe", zulu: "Lisho 'izwe lakhe' — ifa nesithunzi sakhe.", english: "Means 'his country/homeland'." }
+      ],
+      girl: [
+        { name: "Amahle", zulu: "Lisho 'amathuba amahle' noma 'amantombazane amahle'.", english: "Means 'the beautiful ones' — radiant grace." },
+        { name: "Amandla", zulu: "Lisho 'amandla' — isibindi nokuqina kwenhliziyo.", english: "Means 'strength' and 'inner power'." },
+        { name: "Amukelwe", zulu: "Lisho 'amukelwe' — othandwa futhi owamukelwe.", english: "Means 'welcomed' and 'accepted with love'." },
+        { name: "Andiswa", zulu: "Lisukela ku-'ukwandiswa', lisho 'izibusiso zandiswa'.", english: "Means 'made to increase' — multiplying blessings." },
+        { name: "Anele", zulu: "Lisukela ku-'ukwanela', lisho 'siyaneliseka'.", english: "From 'anela' (to be enough). Means 'fulfilled'." },
+        { name: "Asanda", zulu: "Lisukela ku-'ukwanda', lisho 'sandile ngothando'.", english: "Means 'we are growing/expanding'." },
+        { name: "Ayanda", zulu: "Lisukela ku-'ukwanda', lisho 'bayanda' — ukukhula kothando.", english: "From 'ukwanda' (to increase). Means 'they multiply'." },
+        { name: "Azania", zulu: "Igama elihlonipha izwe kanye nokukhanya kwe-Afrika.", english: "Historic poetic name celebrating Southern Africa." },
+        { name: "Bafedile", zulu: "Lisho 'bagcwalisiwe' — izifiso zifezekile.", english: "Means 'they are fulfilled/complete'." },
+        { name: "Balungile", zulu: "Lisho 'balungile' — umoya wokuthula nokulunga.", english: "Means 'they are good and righteous'." },
+        { name: "Bhekiwe", zulu: "Lisho 'obhekiwe' — ovikelwe ngothando.", english: "Means 'watched over' and 'protected'." },
+        { name: "Bongiwe", zulu: "Lisukela ku-'ukubonga', lisho 'obongiweyo'.", english: "Means 'thanked' or 'appreciated'." },
+        { name: "Bonakele", zulu: "Lisho 'uboniwe' — ukukhanya kuye kwabonakala.", english: "Means 'has become visible/revealed'." },
+        { name: "Bongekile", zulu: "Lisho 'obongeke kakhulu' — ukubonga okujulile.", english: "Means 'worthy of gratitude'." },
+        { name: "Buhle", zulu: "Lisukela egameni elithi 'ubuhle', ubuhle bangaphakathi.", english: "Means 'beauty' and 'goodness'." },
+        { name: "Buhlebenkosi", zulu: "Lisho 'ubuhle beNkosi' — umusa ophezulu.", english: "Means 'beauty of the Lord'." },
+        { name: "Busisiwe", zulu: "Lisukela ku-'ukubusisa', lisho 'obusisiweyo'.", english: "Means 'blessed'." },
+        { name: "Cebile", zulu: "Lisho 'ocebile' ngezibusiso nangokuhlakanipha.", english: "Means 'wealthy' and 'abundant'." },
+        { name: "Cebolihle", zulu: "Lisho 'icebo elihle' — isinqumo esihle.", english: "Means 'good plan' or 'wise thought'." },
+        { name: "Dikeledi", zulu: "Lisho 'izinyembezi' — ezinye zezenjabulo nomusa.", english: "Means 'tears' — honoring tender emotion and relief." },
+        { name: "Dineo", zulu: "Lisho 'izipho' — izibusiso eziningi.", english: "Means 'gifts' — cherished across Zimbabwe and Southern Africa." },
+        { name: "Duduzile", zulu: "Lisukela ku-'ukududuza', lisho 'ududuzile'.", english: "Means 'has comforted' — healer of hearts." },
+        { name: "Fikile", zulu: "Lisukela ku-'ukufika', lisho 'ufikile' — isipho sesifikile.", english: "Means 'has arrived'." },
+        { name: "Fumane", zulu: "Lisho 'okutholakele' — umcebo oyigugu.", english: "Means 'has been found'." },
+        { name: "Gcinile", zulu: "Lisukela ku-'ukugcina', lisho 'ugcinile' isethembiso.", english: "Means 'has kept/preserved'." },
+        { name: "Gugulethu", zulu: "Lisho 'igugu lethu' — into eyigugu kakhulu kithi.", english: "Means 'our treasure' or 'our pride'." },
+        { name: "Hlengiwe", zulu: "Lisukela ku-'ukuhlenga', lisho 'ohlengiweyo'.", english: "Means 'rescued', 'redeemed', or 'protected'." },
+        { name: "Hloniphile", zulu: "Lisho 'uhloniphile' — umuntu onenhlonipho.", english: "Means 'respectful' and 'dignified'." },
+        { name: "Jabulile", zulu: "Lisukela ku-'ukujabula', lisho 'ujabulile'.", english: "Means 'is happy' or 'rejoicing'." },
+        { name: "Kgomotso", zulu: "Lisho 'induduzo' — ukuthula kwenhliziyo.", english: "Means 'comfort' and 'consolation'." },
+        { name: "Khanyi", zulu: "Isifushaniso sika-Khanyisile, lisho 'ukukhanya'.", english: "Short for Khanyisile; means 'light'." },
+        { name: "Khanyisile", zulu: "Lisho 'ukhanyisile' — oletha ukukhanya.", english: "Means 'has brought light'." },
+        { name: "Khethiwe", zulu: "Lisukela ku-'ukukhetha', lisho 'okhethiweyo'.", english: "Means 'the chosen one'." },
+        { name: "Khulile", zulu: "Lisho 'ukhulile' — ukukhula ngokuhlakanipha.", english: "Means 'has grown mature and wise'." },
+        { name: "Langa", zulu: "Lisho 'ilanga' — ukukhanya nokufudumala.", english: "Means 'sun' — warmth and radiance." },
+        { name: "Langelihle", zulu: "Lisho 'ilanga elihle' — usuku oluqhakazile.", english: "Means 'beautiful sun' or 'bright day'." },
+        { name: "Lesedi", zulu: "Lisho 'ukukhanya' — isibani emnyameni.", english: "Means 'light' — widely loved in Southern Africa." },
+        { name: "Lethabo", zulu: "Lisho 'injabulo' nokwethaba.", english: "Means 'joy' and 'happiness'." },
+        { name: "Lethokuhle", zulu: "Lisho 'oletha okuhle' — isibusiso esihle.", english: "Means 'bringer of good things'." },
+        { name: "Lindiwe", zulu: "Lisukela ku-'ukulinda', lisho 'olindiwe'.", english: "Means 'the awaited one'." },
+        { name: "Lindokuhle", zulu: "Lisho 'linda okuhle' — ithemba lezibusiso.", english: "Means 'await good things'." },
+        { name: "Liyana", zulu: "Lisho 'liyana' — imvula eyisibusiso iyana.", english: "Means 'it is raining' — symbol of blessing and growth." },
+        { name: "Londokuhle", zulu: "Lisho 'londoloza okuhle' — ukuvikela ubuhle.", english: "Means 'preserve what is good'." },
+        { name: "Londiwe", zulu: "Lisho 'olindiwe' noma 'ovikelwe'.", english: "Means 'protected' and 'safeguarded'." },
+        { name: "Lorato", zulu: "Lisho 'uthando' — inhliziyo enobubele.", english: "Means 'love' — cherished across the region." },
+        { name: "Lubanzi", zulu: "Lisho 'ububanzi' — umoya ovulekile.", english: "Means 'expansive' and 'generous'." },
+        { name: "Luhle", zulu: "Lisho 'okuhle' — ubuhle nokulunga.", english: "Means 'beautiful' and 'good'." },
+        { name: "Lungile", zulu: "Lisukela ku-'ukulunga', lisho 'olungileyo'.", english: "Means 'the good one' or 'all is well'." },
+        { name: "Luthando", zulu: "Lisho 'uthando' — uthando olungapheli.", english: "Means 'love'." },
+        { name: "Luyanda", zulu: "Lisho 'luyanda' — uthando luyakhula.", english: "Means 'it (love) is growing'." },
+        { name: "Makhosazana", zulu: "Lisho 'amakhosazana' — ubukhosazana nobuhle.", english: "Means 'princesses'." },
+        { name: "Mandisa", zulu: "Lisho 'omandisa' — oletha ubumnandi nenjabulo.", english: "Means 'sweet one' — brings sweetness." },
+        { name: "Manqoba", zulu: "Lisho 'umnqobi' — ophumelelayo.", english: "Means 'victorious one'." },
+        { name: "Mbali", zulu: "Lisho 'imbali' — ubuhle bokuvuleka kwesithembiso.", english: "Means 'flower' or 'blossom'." },
+        { name: "Mbalenhle", zulu: "Lisho 'imbali enhle' — ubuhle bemvelo.", english: "Means 'beautiful flower'." },
+        { name: "Melokuhle", zulu: "Lisho 'okumele okuhle' — isibonelo esihle.", english: "Means 'representative of good'." },
+        { name: "Minenhle", zulu: "Lisho 'imini enhle' — usuku oluqhakazile.", english: "Means 'beautiful day'." },
+        { name: "Mpho", zulu: "Lisho 'isipho' — isibusiso esikhulu.", english: "Means 'gift'." },
+        { name: "Mpilo", zulu: "Lisho 'impilo' — ukuphila okugcwele amandla.", english: "Means 'life'." },
+        { name: "Mpumelelo", zulu: "Lisho 'impumelelo' — ukuphumelela.", english: "Means 'success'." },
+        { name: "Naledi", zulu: "Lisho 'inkanyezi' — ukukhanya ebusuku.", english: "Means 'star'." },
+        { name: "Nandi", zulu: "Lisho 'mnandi' — ubuhle nobukhosikazi.", english: "Means 'sweet' or 'pleasant'." },
+        { name: "Nandipha", zulu: "Lisho 'ukujabulela impilo' — ukuphila ngenjabulo.", english: "Means 'enjoy life' or 'delight'." },
+        { name: "Nelisa", zulu: "Lisho 'ukwanelisa' — ukuleta ukuthula.", english: "Means 'satisfy' or 'fulfill'." },
+        { name: "Nelisiwe", zulu: "Lisho 'onelisiwe' — izifiso zifezekile.", english: "Means 'satisfied' and 'fulfilled'." },
+        { name: "Ngcwele", zulu: "Lisho 'ongcwele' — ukuhlanzeka nokulunga.", english: "Means 'pure' and 'holy'." },
+        { name: "Nhlanhla", zulu: "Lisho 'inhlanhla' — ukuba nenhlanhla.", english: "Means 'luck' and 'fortune'." },
+        { name: "Nhlonipho", zulu: "Lisho 'inhlonipho' — isithunzi nobuhle.", english: "Means 'respect' and 'honor'." },
+        { name: "Njabulo", zulu: "Lisho 'injabulo' — ukuthokoza okukhulu.", english: "Means 'joy'." },
+        { name: "Nkanyezi", zulu: "Lisho 'inkanyezi' — isibani sasezulwini.", english: "Means 'star'." },
+        { name: "Nobuhle", zulu: "Lisho 'unina wobuhle' — umusa nokulunga.", english: "Means 'mother of beauty and goodness'." },
+        { name: "Nobukhosi", zulu: "Lisho 'unina wobukhosi' — isithunzi sobukhosikazi.", english: "Means 'mother of royalty'." },
+        { name: "Nobuntu", zulu: "Lisho 'unina wobuntu' — uzwelo nobubele.", english: "Means 'mother of humanity (Ubuntu)'." },
+        { name: "Nokukhanya", zulu: "Lisho 'unina wokukhanya' — isibani ekhaya.", english: "Means 'mother of light'." },
+        { name: "Nokuphiwa", zulu: "Lisho 'isipho sokuphiwa' — isibusiso.", english: "Means 'mother of gifts/blessings'." },
+        { name: "Nokuthula", zulu: "Lisho 'unina wokuthula' — ukuzwana nokuthula.", english: "Means 'mother of peace'." },
+        { name: "Nokwanda", zulu: "Lisho 'unina wokwanda' — ukuchuma.", english: "Means 'mother of growth/increase'." },
+        { name: "Nokwazi", zulu: "Lisho 'unina wolwazi' — ukuhlakanipha.", english: "Means 'mother of knowledge'." },
+        { name: "Noluthando", zulu: "Lisho 'unina wothando' — uthando olujulile.", english: "Means 'mother of love'." },
+        { name: "Nolwazi", zulu: "Lisho 'unina wolwazi' — umuntu ohlakaniphile.", english: "Means 'mother of wisdom/knowledge'." },
+        { name: "Nomagugu", zulu: "Lisho 'unina wamagugu' — umcebo womndeni.", english: "Means 'mother of treasures'." },
+        { name: "Nomalanga", zulu: "Lisho 'unina wamalanga' — ukukhanya kwelanga.", english: "Means 'mother of suns/bright days'." },
+        { name: "Nomathemba", zulu: "Lisho 'unina wamathemba' — ithemba elingapheli.", english: "Means 'mother of hope'." },
+        { name: "Nomfundo", zulu: "Lisho 'unina wemfundo' — ukuhlakanipha.", english: "Means 'mother of education'." },
+        { name: "Nompilo", zulu: "Lisho 'unina wempilo' — ukuphila nokuchuma.", english: "Means 'mother of life'." },
+        { name: "Nompumelelo", zulu: "Lisho 'unina wempumelelo' — ukuphumelela.", english: "Means 'mother of success'." },
+        { name: "Nomqhele", zulu: "Lisho 'umqhele' — isithunzi sobukhosikazi.", english: "Means 'mother of the crown'." },
+        { name: "Nomsa", zulu: "Lisho 'unina womusa' — ububele nesihawu.", english: "Means 'mother of grace and kindness'." },
+        { name: "Nomusa", zulu: "Lisho 'unina womusa' — umoya onomusa.", english: "Means 'mother of mercy and gentleness'." },
+        { name: "Nomvelo", zulu: "Lisho 'unina wemvelo' — ukuphila kwemvelo.", english: "Means 'mother of nature'." },
+        { name: "Nomvuyo", zulu: "Lisho 'unina wovuyo' — injabulo egcwele.", english: "Means 'mother of joy'." },
+        { name: "Nomvula", zulu: "Lisho 'unina wemvula' — isibusiso nokuchuma.", english: "Means 'mother of rain'." },
+        { name: "Nomzamo", zulu: "Lisho 'unina wemizamo' — ukubekezela.", english: "Means 'mother of effort and resilience'." },
+        { name: "Nonhlanhla", zulu: "Lisho 'unina wenhlanhla' — inhlanhla enkulu.", english: "Means 'mother of good fortune'." },
+        { name: "Nonjabulo", zulu: "Lisho 'unina wenjabulo' — ukuthokoza.", english: "Means 'mother of joy'." },
+        { name: "Nonkazimulo", zulu: "Lisho 'unina wenkazimulo' — ukukhazimula.", english: "Means 'mother of glory/radiance'." },
+        { name: "Nonkululeko", zulu: "Lisho 'unina wenkululeko' — inkululeko.", english: "Means 'mother of freedom'." },
+        { name: "Nonkuthalo", zulu: "Lisho 'unina wenkuthalo' — ukusebenza ngokuzikhandla.", english: "Means 'mother of diligence'." },
+        { name: "Nontando", zulu: "Lisho 'unina wothando' — inhliziyo enothando.", english: "Means 'mother of love'." },
+        { name: "Nontethelelo", zulu: "Lisho 'unina wentethelelo' — ukuxolela.", english: "Means 'mother of forgiveness'." },
+        { name: "Nontobeko", zulu: "Lisho 'unina wentobeko' — ukuthobeka.", english: "Means 'mother of humility'." },
+        { name: "Nontokozo", zulu: "Lisho 'unina wentokozo' — intokozo egcwele.", english: "Means 'mother of joy'." },
+        { name: "Nothando", zulu: "Lisho 'unina wothando' — ububele obungapheli.", english: "Means 'mother of love'." },
+        { name: "Noxolo", zulu: "Lisho 'unina woxolo' — ukuthula nokuzwana.", english: "Means 'mother of peace'." },
+        { name: "Nozipho", zulu: "Lisho 'unina wezipho' — izibusiso eziningi.", english: "Means 'mother of gifts'." },
+        { name: "Nozizwe", zulu: "Lisho 'unina wezizwe' — ubunye babantu.", english: "Means 'mother of nations'." },
+        { name: "Nqobile", zulu: "Lisho 'unqobile' — ophumelelayo.", english: "Means 'has conquered/triumphed'." },
+        { name: "Ntando", zulu: "Lisho 'intando' — intando enhle nesibusiso.", english: "Means 'will' or 'desire'." },
+        { name: "Ntandoyenkosi", zulu: "Lisho 'intando yeNkosi' — ukulandela okuhle.", english: "Means 'will of the Lord'." },
+        { name: "Ntokozo", zulu: "Lisho 'intokozo' — injabulo egcwele.", english: "Means 'joy' and 'gladness'." },
+        { name: "Ntombifuthi", zulu: "Lisho 'enye intombazane' — isibusiso esiphindwayo.", english: "Means 'another girl' — double blessing." },
+        { name: "Ntombikayise", zulu: "Lisho 'intombi kayise' — igugu likayise.", english: "Means 'her father's daughter'." },
+        { name: "Ntombi", zulu: "Lisho 'intombi' — ubuhle nesithunzi.", english: "Means 'girl' or 'maiden'." },
+        { name: "Ntombizodwa", zulu: "Lisho 'amantombazane odwa' — isibusiso sabakwazi.", english: "Means 'girls only'." },
+        { name: "Ntombenhle", zulu: "Lisho 'intombi enhle' — ubuhle bangaphakathi.", english: "Means 'beautiful girl'." },
+        { name: "Ntsiki", zulu: "Lisho 'intsika' — insika eqinile yekhaya.", english: "Means 'pillar' of strength." },
+        { name: "Ntuthuko", zulu: "Lisho 'intuthuko' — ukuya phambili.", english: "Means 'progress'." },
+        { name: "Olwethu", zulu: "Lisho 'olwethu' — uthando noma isipho sethu.", english: "Means 'ours' — cherished by all." },
+        { name: "Owethu", zulu: "Lisho 'owethu' — umntwana wethu oyigugu.", english: "Means 'ours' — belonging to the family." },
+        { name: "Palesa", zulu: "Lisho 'imbali' — ubuhle obukhanyayo.", english: "Means 'flower'." },
+        { name: "Phakama", zulu: "Lisho 'ukuphakama' — ukukhula nokuphumelela.", english: "Means 'rise high'." },
+        { name: "Phathiswa", zulu: "Lisho 'ophathiswe' — umuntu othembekile.", english: "Means 'entrusted one'." },
+        { name: "Phila", zulu: "Lisho 'ukuphila' — ukuphila nokuchuma.", english: "Means 'live' and 'thrive'." },
+        { name: "Phindile", zulu: "Lisukela ku-'ukuphinda', lisho 'ubuyile'.", english: "Means 'has returned' — renewed blessing." },
+        { name: "Phumla", zulu: "Lisho 'ukuphumula' — ukuthula kwenhliziyo.", english: "Means 'rest' and 'peace'." },
+        { name: "Phumzile", zulu: "Lisho 'uphumzile' — oletha ukuphumula.", english: "Means 'has brought rest'." },
+        { name: "Precious", zulu: "Lisho 'igugu' elingenakuqhathaniswa.", english: "Means 'precious one' — widely used alongside Ndebele names." },
+        { name: "Qhelile", zulu: "Lisho 'uqhelile' — umqhele wesithunzi.", english: "Means 'crowned with dignity'." },
+        { name: "Samkelisiwe", zulu: "Lisho 'samukeliwe' — isipho esamukelwe.", english: "Means 'we have been blessed with her'." },
+        { name: "Sanelisiwe", zulu: "Lisho 'sanelisiwe' — izifiso zifezekile.", english: "Means 'we are satisfied/fulfilled'." },
+        { name: "Sbongile", zulu: "Lisho 'sibongile' — ukubonga okujulile.", english: "Means 'we are thankful'." },
+        { name: "Senzelwe", zulu: "Lisho 'senzelwe' — uMdali usenzele okuhle.", english: "Means 'it has been done for us'." },
+        { name: "Sesethu", zulu: "Lisho 'esethu' — umntwana wethu.", english: "Means 'our own' — treasured." },
+        { name: "Sibhekile", zulu: "Lisho 'sibhekile' — ukulinda nethemba.", english: "Means 'we are watching/hoping'." },
+        { name: "Sibonelo", zulu: "Lisho 'isibonelo' — isibonelo esihle.", english: "Means 'good example'." },
+        { name: "Sibongile", zulu: "Lisukela ku-'ukubonga', lisho 'sibongile'.", english: "Means 'we are thankful'." },
+        { name: "Sibongiseni", zulu: "Lisho 'sibongiseni' — jabulani nathi.", english: "Means 'help us give thanks'." },
+        { name: "Sibusisiwe", zulu: "Lisho 'sibusisiwe' — izibusiso ezinkulu.", english: "Means 'we are blessed'." },
+        { name: "Sifiso", zulu: "Lisho 'isifiso' — isifiso senhliziyo.", english: "Means 'heart's desire'." },
+        { name: "Sihle", zulu: "Lisho 'ubuhle' — isipho esihle.", english: "Means 'beauty' or 'goodness'." },
+        { name: "Silindile", zulu: "Lisho 'silindile' — ukubekezela.", english: "Means 'we waited patiently'." },
+        { name: "Simphiwe", zulu: "Lisho 'simphiwe' — uMdali usiphile yena.", english: "Means 'we have been given her'." },
+        { name: "Sindisiwe", zulu: "Lisukela ku-'ukusindisa', lisho 'osindisiweyo'.", english: "Means 'the saved one' — spared by grace." },
+        { name: "Sinenhlanhla", zulu: "Lisho 'sinenhlanhla' — inhlanhla enkulu.", english: "Means 'we are fortunate'." },
+        { name: "Sinelizwi", zulu: "Lisho 'sinelizwi' — izwi lethemba.", english: "Means 'we have a voice'." },
+        { name: "Sinethemba", zulu: "Lisho 'sinethemba' — ithemba elingapheli.", english: "Means 'we have hope'." },
+        { name: "Sinqobile", zulu: "Lisho 'sinqobile' — ukuphumelela.", english: "Means 'we have conquered'." },
+        { name: "Siphelele", zulu: "Lisho 'siphelele' — umndeni uphelele.", english: "Means 'we are complete'." },
+        { name: "Siphesihle", zulu: "Lisho 'isipho esihle' — igugu.", english: "Means 'beautiful gift'." },
+        { name: "Siphiwe", zulu: "Lisho 'siphiwe' — isipho esivela phezulu.", english: "Means 'we have been given'." },
+        { name: "Siphokazi", zulu: "Lisho 'isipho esikhulu' — intombazane eyigugu.", english: "Means 'precious girl gift'." },
+        { name: "Siphosethu", zulu: "Lisho 'isipho sethu' — isibusiso sethu.", english: "Means 'our gift'." },
+        { name: "Sithembile", zulu: "Lisho 'sithembile' — ukholo nethemba.", english: "Means 'we trust/hope'." },
+        { name: "Sithembiso", zulu: "Lisho 'isithembiso' — isithembiso esihle.", english: "Means 'promise'." },
+        { name: "Sithobile", zulu: "Lisho 'sithobile' — ukuthobeka nomusa.", english: "Means 'we are humble'." },
+        { name: "Siyabonga", zulu: "Lisho 'siyabonga' — ukubonga.", english: "Means 'we give thanks'." },
+        { name: "Siyakholwa", zulu: "Lisho 'siyakholwa' — ukholo oluqinile.", english: "Means 'we believe'." },
+        { name: "Sizamile", zulu: "Lisho 'sizamile' — ukungapheli mandla.", english: "Means 'we have tried/persevered'." },
+        { name: "Sizakele", zulu: "Lisho 'sizakele' — sithole usizo.", english: "Means 'we have been helped'." },
+        { name: "Sizani", zulu: "Lisho 'sizani' — ukusiza abanye.", english: "Means 'help one another'." },
+        { name: "Sthandwa", zulu: "Lisho 'isithandwa' — othandwa kakhulu.", english: "Means 'beloved'." },
+        { name: "Thabisa", zulu: "Lisho 'ukuthabisa' — oletha injabulo.", english: "Means 'make happy'." },
+        { name: "Thabisile", zulu: "Lisho 'uthabisile' — oletha ukuthokoza.", english: "Means 'has brought joy'." },
+        { name: "Thanda", zulu: "Lisho 'thanda' — uthando olumsulwa.", english: "Means 'love'." },
+        { name: "Thandeka", zulu: "Lisho 'othandekayo' — onobubele.", english: "Means 'lovable' and 'endearing'." },
+        { name: "Thandiwe", zulu: "Lisukela ku-'ukuthanda', lisho 'othandiweyo'.", english: "Means 'beloved'." },
+        { name: "Thando", zulu: "Lisho 'uthando' — inhliziyo enobubele.", english: "Means 'love'." },
+        { name: "Thembelihle", zulu: "Lisho 'ithemba elihle' — ithemba.", english: "Means 'good hope'." },
+        { name: "Thembisile", zulu: "Lisho 'uthembisile' — othembekile.", english: "Means 'has promised' or 'faithful'." },
+        { name: "Thobile", zulu: "Lisho 'uthobile' — ukuthobeka.", english: "Means 'humble' and 'gentle'." },
+        { name: "Thoko", zulu: "Isifushaniso sika-Thokozile, lisho 'intokozo'.", english: "Short for Thokozile; means 'joy'." },
+        { name: "Thokozani", zulu: "Lisho 'thokozani' — ukujabula.", english: "Means 'rejoice'." },
+        { name: "Thokozile", zulu: "Lisho 'uthokozile' — ogcwele injabulo.", english: "Means 'happy' and 'joyful'." },
+        { name: "Tholakele", zulu: "Lisukela ku-'ukuthola', lisho 'utholakele'.", english: "Means 'the found one'." },
+        { name: "Thulisile", zulu: "Lisho 'uthulisile' — oletha ukuthula.", english: "Means 'has brought peace/calm'." },
+        { name: "Umusa", zulu: "Lisho 'umusa' — isihawu nobubele.", english: "Means 'grace' and 'kindness'." },
+        { name: "Uthando", zulu: "Lisho 'uthando' — uthando olujulile.", english: "Means 'love'." },
+        { name: "Veli", zulu: "Lisho 'ovela njengesibusiso'.", english: "Means 'one who appears'." },
+        { name: "Vuyiswa", zulu: "Lisho 'ovuyiswa' — ogcwele injabulo.", english: "Means 'made joyful'." },
+        { name: "Vuyokazi", zulu: "Lisho 'uvuyo olukhulu' — injabulo.", english: "Means 'joyful woman'." },
+        { name: "Xoli", zulu: "Isifushaniso sika-Xolisile, lisho 'uxolo'.", english: "Short for Xolisile; means 'peace'." },
+        { name: "Xolisile", zulu: "Lisho 'uxolisile' — oletha ukuthula.", english: "Means 'has brought peace/forgiveness'." },
+        { name: "Yenzekile", zulu: "Lisho 'yenzekile' — izifiso zifezekile.", english: "Means 'it has come to pass'." },
+        { name: "Zama", zulu: "Lisho 'ukuzama' — isibindi nokuphikelela.", english: "Means 'try' and 'persevere'." },
+        { name: "Zamokuhle", zulu: "Lisho 'zama okuhle' — ukuphishekela okuhle.", english: "Means 'strive for good'." },
+        { name: "Zanele", zulu: "Lisukela ku-'ukwanela', lisho 'ziyanele'.", english: "Means 'they are enough' — family complete." },
+        { name: "Zethu", zulu: "Lisho 'zethu' — izibusiso zethu.", english: "Means 'ours'." },
+        { name: "Zinhle", zulu: "Lisho 'zinhle' — zintle futhi zihle.", english: "Means 'they (blessings) are beautiful'." },
+        { name: "Zintle", zulu: "Lisho 'zintle' — ubuhle obukhanyayo.", english: "Means 'beautiful'." },
+        { name: "Zinziswa", zulu: "Lisho 'ozinziswe' — ukuma uqine.", english: "Means 'made steadfast'." },
+        { name: "Zoleka", zulu: "Lisho 'ukuzola' — umoya ozolile.", english: "Means 'calm', 'gentle', and 'serene'." },
+        { name: "Zolile", zulu: "Lisho 'uzolile' — ukuthula okujulile.", english: "Means 'tranquil' and 'peaceful'." },
+        { name: "Zonke", zulu: "Lisho 'zonke' — izibusiso zonke.", english: "Means 'all' — fullness of blessings." },
+        { name: "Zukiswa", zulu: "Lisho 'ozukiswayo' — odunyiswa ngokuhle.", english: "Means 'praised' and 'honored'." },
+        { name: "Zulile", zulu: "Lisho 'ozulile' — umuntu ohlakaniphile.", english: "Means 'calm' and 'thoughtful'." },
+        { name: "Zwelakhe", zulu: "Lisho 'izwe lakhe' — ifa nesithunzi.", english: "Means 'her homeland'." },
+        { name: "Zwenhle", zulu: "Lisho 'izwe elihle' — ikusasa elihle.", english: "Means 'beautiful world'." },
+        { name: "Zweni", zulu: "Lisho 'ezweni' — ukukhanya emhlabeni.", english: "Means 'in the world'." },
+        { name: "Zwide", zulu: "Igama lomlando elihlonipha isithunzi.", english: "Historic Nguni name of dignity." },
+        { name: "Zyanda", zulu: "Lisho 'ziyanda' — izibusiso ziyanda.", english: "Means 'blessings are multiplying'." },
+        { name: "Zyi", zulu: "Lisho 'ukukhanya' okufishane nokumnandi.", english: "Short affectionate name symbolizing light." },
+        { name: "Zylihle", zulu: "Lisho 'zihle kakhulu' — ubuhle.", english: "Means 'very beautiful'." },
+        { name: "Zynhle", zulu: "Lisho 'zinhle' — isipho esihle.", english: "Variant of Zinhle, meaning 'beautiful'." }
+      ]
+    };
+    // Favorites & Shake History (persisted in localStorage)
+    const FAV_STORAGE_KEY = 'ndebele_name_ball_favorites_v1';
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favorites));
+      } catch (e) {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+    const favorites = loadFavorites();
+    const shakeLog = [];
+    let toastTimer = null;
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const magicBall = document.getElementById('magicBall');
+    const shakeBtn = document.getElementById('shakeBtn');
+    const mainFavBtn = document.getElementById('mainFavBtn');
+    const mainFavIcon = document.getElementById('mainFavIcon');
+    const mainFavLabel = document.getElementById('mainFavLabel');
+    const favToast = document.getElementById('favToast');
+    const favToastText = document.getElementById('favToastText');
+    const btnBoy = document.getElementById('btnBoy');
+    const btnGirl = document.getElementById('btnGirl');
+    const switchThumb = document.getElementById('switchThumb');
+    const dieWrapper = document.getElementById('dieWrapper');
+    const dieNameText = document.getElementById('dieNameText');
+    const ripple1 = document.getElementById('ripple1');
+    const ripple2 = document.getElementById('ripple2');
+    const bubblesContainer = document.getElementById('bubblesContainer');
+    const etymologyContent = document.getElementById('etymologyContent');
+    const cardName = document.getElementById('cardName');
+    const cardBadge = document.getElementById('cardBadge');
+    const cardZulu = document.getElementById('cardZulu');
+    const cardEnglish = document.getElementById('cardEnglish');
+    const muteBtn = document.getElementById('muteBtn');
+    const soundOnIcon = document.getElementById('soundOnIcon');
+    const soundOffIcon = document.getElementById('soundOffIcon');
+    const historyToggleBtn = document.getElementById('historyToggleBtn');
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+    const historyCount = document.getElementById('historyCount');
+    const favBtn = document.getElementById('favBtn');
+    const favIcon = document.getElementById('favIcon');
+    const favToggleBtn = document.getElementById('favToggleBtn');
+    const favPanel = document.getElementById('favPanel');
+    const favList = document.getElementById('favList');
+    const favCount = document.getElementById('favCount');
+    const discoveredCount = document.getElementById('discoveredCount');
+    const browseBtn = document.getElementById('browseBtn');
+    const browseModal = document.getElementById('browseModal');
+    const closeBrowseBtn = document.getElementById('closeBrowseBtn');
+    const browseTabBoy = document.getElementById('browseTabBoy');
+    const browseTabGirl = document.getElementById('browseTabGirl');
+    const browseSearchInput = document.getElementById('browseSearchInput');
+    const browseList = document.getElementById('browseList');
+
+    // =========================================================================
+    // OPTIONAL WEB AUDIO API SOUND EFFECTS (MYSTICAL WATER & CHIME)
+    // =========================================================================
+    let currentGender = 'boy';
+    let browseGender = 'boy';
+    let isShaking = false;
+    let isMuted = false;
+    let currentPicked = null;
+    let audioCtx = null;
+    const discovered = {
+      boy: new Set(),
+      girl: new Set()
+    };
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          audioCtx = new AudioCtx();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playShakeSound() {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const duration = 1.05;
+
+        // Soft filtered noise to mimic swirling liquid inside the 8-ball
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(1.8, now);
+        filter.frequency.setValueAtTime(320, now);
+        filter.frequency.exponentialRampToValueAtTime(950, now + 0.25);
+        filter.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+        filter.frequency.exponentialRampToValueAtTime(820, now + 0.8);
+        filter.frequency.exponentialRampToValueAtTime(260, now + duration);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + 0.45);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + duration);
+
+        // Subtle sparkling water bubbles rising during the shake
+        [0.12, 0.34, 0.58, 0.78].forEach((offset) => {
+          const bOsc = ctx.createOscillator();
+          const bGain = ctx.createGain();
+          const start = now + offset;
+          const baseFreq = 260 + Math.random() * 220;
+          bOsc.type = 'sine';
+          bOsc.frequency.setValueAtTime(baseFreq, start);
+          bOsc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, start + 0.09);
+          bGain.gain.setValueAtTime(0.001, start);
+          bGain.gain.exponentialRampToValueAtTime(0.035, start + 0.02);
+          bGain.gain.exponentialRampToValueAtTime(0.001, start + 0.11);
+          bOsc.connect(bGain);
+          bGain.connect(ctx.destination);
+          bOsc.start(start);
+          bOsc.stop(start + 0.12);
+        });
+      } catch (e) {
+        // Audio unavailable
+      }
+    }
+
+    function playRevealChime() {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [392.0, 523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + i * 0.09;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.055, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.95);
+        });
+      } catch (e) {
+        // Audio unavailable
+      }
+    }
+
+    function triggerRipples() {
+      [ripple1, ripple2].forEach((ring, i) => {
+        ring.classList.remove('ripple-active');
+        void ring.offsetWidth;
+        setTimeout(() => {
+          ring.classList.add('ripple-active');
+        }, i * 220);
+      });
+    }
+
+    function spawnBubbles(count = 10) {
+      for (let i = 0; i < count; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'bubble';
+        const size = 4 + Math.random() * 10;
+        const left = 12 + Math.random() * 76;
+        const drift = (Math.random() - 0.5) * 28;
+        const duration = 1.4 + Math.random() * 1.4;
+        const delay = Math.random() * 0.45;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${left}%`;
+        bubble.style.bottom = `${Math.random() * 22}%`;
+        bubble.style.setProperty('--drift', `${drift}px`);
+        bubble.style.animation = `bubbleRise ${duration}s ease-out ${delay}s forwards`;
+        bubblesContainer.appendChild(bubble);
+        setTimeout(() => bubble.remove(), (duration + delay) * 1000 + 100);
+      }
+    }
+
+    function pickRandomName(gender) {
+      const pool = NAMES_DB[gender];
+      const undiscovered = pool.filter(item => !discovered[gender].has(item.name));
+      const source = undiscovered.length > 0 ? undiscovered : pool;
+      return source[Math.floor(Math.random() * source.length)];
+    }
+
+    function updateDiscoveredUI() {
+      const count = discovered[currentGender].size;
+      const total = NAMES_DB[currentGender].length;
+      discoveredCount.textContent = `${count}/${total}`;
+    }
+
+    function updateFavButtonUI() {
+      if (!currentPicked) {
+        favBtn.classList.add('hidden');
+        mainFavBtn.disabled = true;
+        mainFavBtn.classList.remove('is-saved');
+        mainFavBtn.setAttribute('aria-pressed', 'false');
+        mainFavIcon.setAttribute('fill', 'none');
+        mainFavLabel.textContent = 'Save as Favorite';
+        return;
+      }
+      favBtn.classList.remove('hidden');
+      mainFavBtn.disabled = false;
+      const isSaved = favorites.some(f => f.name === currentPicked.name && f.gender === currentPicked.gender);
+      if (isSaved) {
+        favIcon.setAttribute('fill', 'currentColor');
+        favBtn.classList.add('text-pink-400');
+        favBtn.classList.remove('text-pink-200/70');
+
+        mainFavBtn.classList.add('is-saved');
+        mainFavBtn.setAttribute('aria-pressed', 'true');
+        mainFavIcon.setAttribute('fill', 'currentColor');
+        mainFavLabel.textContent = 'Saved!';
+      } else {
+        favIcon.setAttribute('fill', 'none');
+        favBtn.classList.remove('text-pink-400');
+        favBtn.classList.add('text-pink-200/70');
+
+        mainFavBtn.classList.remove('is-saved');
+        mainFavBtn.setAttribute('aria-pressed', 'false');
+        mainFavIcon.setAttribute('fill', 'none');
+        mainFavLabel.textContent = 'Save as Favorite';
+      }
+    }
+
+    function showToast(message) {
+      favToastText.textContent = message;
+      favToast.classList.remove('opacity-0', 'translate-y-4');
+      favToast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        favToast.classList.remove('opacity-100', 'translate-y-0');
+        favToast.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    function playFavoriteChime() {
+      if (isMuted) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          gain.gain.setValueAtTime(0.001, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.38);
+        });
+      } catch (e) {
+        // Audio unavailable
+      }
+    }
+
+    function renderFavorites() {
+      favCount.textContent = String(favorites.length);
+      if (favorites.length === 0) {
+        favList.innerHTML = '<p class="text-xs text-pink-200/60 text-center py-2">No saved favorites yet — tap the heart on any revealed name!</p>';
+        return;
+      }
+      favList.innerHTML = '';
+      favorites.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-pink-400/20';
+        const badgeColor = item.gender === 'boy'
+          ? 'bg-sky-500/25 text-sky-200 border-sky-400/30'
+          : 'bg-pink-500/25 text-pink-200 border-pink-400/30';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-toy font-semibold text-sky-50 truncate">${item.name}</p>
+            <p class="text-[11px] text-sky-200/70 truncate">${item.english}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${badgeColor}">${item.gender === 'boy' ? 'Boy' : 'Girl'}</span>
+            <button type="button" data-idx="${idx}" class="remove-fav-btn text-pink-300/70 hover:text-pink-200 text-xs px-1" title="Remove">&times;</button>
+          </div>
+        `;
+        favList.appendChild(row);
+      });
+      favList.querySelectorAll('.remove-fav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-idx'));
+          favorites.splice(i, 1);
+          saveFavorites();
+          renderFavorites();
+          updateFavButtonUI();
+        });
+      });
+    }
+
+    function toggleFavorite() {
+      if (!currentPicked) return;
+      const existingIdx = favorites.findIndex(f => f.name === currentPicked.name && f.gender === currentPicked.gender);
+      if (existingIdx >= 0) {
+        favorites.splice(existingIdx, 1);
+        showToast(`Removed ${currentPicked.name} from Favorites`);
+      } else {
+        favorites.unshift({ ...currentPicked });
+        playFavoriteChime();
+        showToast(`★ ${currentPicked.name} saved to Favorites!`);
+      }
+      saveFavorites();
+      renderFavorites();
+      updateFavButtonUI();
+    }
+
+    function renderBrowseList() {
+      const query = browseSearchInput.value.trim().toLowerCase();
+      const sorted = [...NAMES_DB[browseGender]].sort((a, b) => a.name.localeCompare(b.name));
+      const filtered = query
+        ? sorted.filter(item =>
+            item.name.toLowerCase().includes(query) ||
+            item.english.toLowerCase().includes(query) ||
+            item.zulu.toLowerCase().includes(query)
+          )
+        : sorted;
+
+      browseList.innerHTML = '';
+      if (filtered.length === 0) {
+        browseList.innerHTML = '<p class="text-sm text-sky-200/60 text-center py-6">No matching names found.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-sky-300/15 transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h3 class="font-toy font-bold text-lg text-sky-100">${item.name}</h3>
+            <button type="button" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-300/25">
+              Show in Ball
+            </button>
+          </div>
+          <p class="text-xs text-sky-200/85 mb-1"><strong class="text-sky-300">isiZulu:</strong> ${item.zulu}</p>
+          <p class="text-xs text-purple-100/85"><strong class="text-pink-300">English:</strong> ${item.english}</p>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          setGender(browseGender);
+          browseModal.classList.add('hidden');
+          showSpecificName(item, browseGender);
+        });
+        browseList.appendChild(card);
+      });
+    }
+
+    function showSpecificName(picked, genderAtShake) {
+      currentPicked = { ...picked, gender: genderAtShake };
+      discovered[genderAtShake].add(picked.name);
+      updateDiscoveredUI();
+
+      const nameLen = picked.name.length;
+      if (nameLen >= 11) {
+        dieNameText.style.fontSize = 'clamp(0.68rem, 2.7vw, 0.86rem)';
+      } else if (nameLen >= 9) {
+        dieNameText.style.fontSize = 'clamp(0.76rem, 3.1vw, 0.98rem)';
+      } else {
+        dieNameText.style.fontSize = 'clamp(0.88rem, 3.8vw, 1.16rem)';
+      }
+      dieNameText.textContent = picked.name.toUpperCase();
+
+      cardName.textContent = picked.name;
+      cardBadge.textContent = genderAtShake === 'boy' ? 'Umfana · Boy' : 'Intombazana · Girl';
+      cardBadge.className = genderAtShake === 'boy'
+        ? 'shrink-0 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30'
+        : 'shrink-0 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-pink-400/20 text-pink-200 border border-pink-300/30';
+      cardZulu.textContent = picked.zulu;
+      cardEnglish.textContent = picked.english;
+      updateFavButtonUI();
+      addToHistory(picked, genderAtShake);
+      triggerRipples();
+      playRevealChime();
+    }
+
+    // =========================================================================
+    // GENDER TOGGLE HANDLER
+    // =========================================================================
+    function setGender(gender) {
+      if (currentGender === gender) return;
+      currentGender = gender;
+
+      if (gender === 'boy') {
+        switchThumb.style.transform = 'translateX(0%)';
+        switchThumb.style.background = 'linear-gradient(180deg, #38bdf8 0%, #2563eb 100%)';
+        btnBoy.setAttribute('aria-selected', 'true');
+        btnGirl.setAttribute('aria-selected', 'false');
+        btnBoy.classList.replace('text-purple-200/80', 'text-white');
+        btnGirl.classList.replace('text-white', 'text-purple-200/80');
+      } else {
+        switchThumb.style.transform = 'translateX(calc(100% + 12px))';
+        switchThumb.style.background = 'linear-gradient(180deg, #f472b6 0%, #db2777 100%)';
+        btnGirl.setAttribute('aria-selected', 'true');
+        btnBoy.setAttribute('aria-selected', 'false');
+        btnGirl.classList.replace('text-purple-200/80', 'text-white');
+        btnBoy.classList.replace('text-white', 'text-purple-200/80');
+      }
+
+      // Immediately update badge & discovered counter
+      if (!isShaking) {
+        cardBadge.textContent = gender === 'boy' ? 'Umfana · Boy' : 'Intombazana · Girl';
+      }
+      updateDiscoveredUI();
+    }
+
+    // =========================================================================
+    // HISTORY DRAWER RENDERING
+    // =========================================================================
+    function addToHistory(entry, gender) {
+      shakeLog.unshift({ ...entry, gender });
+      historyCount.textContent = String(shakeLog.length);
+
+      historyList.innerHTML = '';
+      shakeLog.slice(0, 20).forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10';
+        const badgeColor = item.gender === 'boy'
+          ? 'bg-sky-500/25 text-sky-200 border-sky-400/30'
+          : 'bg-pink-500/25 text-pink-200 border-pink-400/30';
+        const label = item.gender === 'boy' ? 'Boy' : 'Girl';
+
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-toy font-semibold text-sky-50 truncate">${item.name}</p>
+            <p class="text-[11px] text-sky-200/70 truncate">${item.english}</p>
+          </div>
+          <span class="shrink-0 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${badgeColor}">${label}</span>
+        `;
+        historyList.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // MAIN SHAKE & REVEAL SEQUENCE
+    // =========================================================================
+    function triggerShake() {
+      if (isShaking) return;
+      isShaking = true;
+      shakeBtn.disabled = true;
+
+      // 1. Submerge the die & hide etymology text
+      dieWrapper.classList.remove('die-floating', 'die-emerge');
+      dieWrapper.classList.add('die-submerged');
+      etymologyContent.classList.remove('wave-text-reveal');
+      etymologyContent.classList.add('wave-text-hidden');
+
+      // 2. Vigorous physical ball shake + liquid swirl + bubbles + ripples
+      magicBall.classList.remove('shake-animation');
+      void magicBall.offsetWidth;
+      magicBall.classList.add('shake-animation', 'is-shaking');
+      triggerRipples();
+      spawnBubbles(16);
+      playShakeSound();
+
+      const genderAtShake = currentGender;
+      const picked = pickRandomName(genderAtShake);
+
+      // 3. After ~1.18s, float the triangle die up & reveal text from the waves
+      setTimeout(() => {
+        magicBall.classList.remove('shake-animation', 'is-shaking');
+        showSpecificName(picked, genderAtShake);
+
+        // Smooth blur-to-sharp rising wave reveal
+        dieWrapper.classList.remove('die-submerged');
+        void dieWrapper.offsetWidth;
+        dieWrapper.classList.add('die-emerge');
+
+        etymologyContent.classList.remove('wave-text-hidden');
+        void etymologyContent.offsetWidth;
+        etymologyContent.classList.add('wave-text-reveal');
+
+        // Return to gentle floating bob after reveal animation finishes
+        setTimeout(() => {
+          dieWrapper.classList.remove('die-emerge');
+          dieWrapper.classList.add('die-floating');
+          isShaking = false;
+          shakeBtn.disabled = false;
+        }, 1350);
+      }, 1180);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    btnBoy.addEventListener('click', () => setGender('boy'));
+    btnGirl.addEventListener('click', () => setGender('girl'));
+
+    shakeBtn.addEventListener('click', triggerShake);
+    magicBall.addEventListener('click', triggerShake);
+    magicBall.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerShake();
+      }
+    });
+
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      soundOnIcon.classList.toggle('hidden', isMuted);
+      soundOffIcon.classList.toggle('hidden', !isMuted);
+    });
+
+    historyToggleBtn.addEventListener('click', () => {
+      historyPanel.classList.toggle('hidden');
+      favPanel.classList.add('hidden');
+    });
+
+    favToggleBtn.addEventListener('click', () => {
+      favPanel.classList.toggle('hidden');
+      historyPanel.classList.add('hidden');
+    });
+
+    favBtn.addEventListener('click', toggleFavorite);
+    mainFavBtn.addEventListener('click', toggleFavorite);
+
+    browseBtn.addEventListener('click', () => {
+      browseGender = currentGender;
+      browseTabBoy.className = browseGender === 'boy'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-white transition'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200/75 hover:text-white transition';
+      browseTabGirl.className = browseGender === 'girl'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-500 text-white transition'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200/75 hover:text-white transition';
+      renderBrowseList();
+      browseModal.classList.remove('hidden');
+    });
+
+    closeBrowseBtn.addEventListener('click', () => {
+      browseModal.classList.add('hidden');
+    });
+
+    browseModal.addEventListener('click', (e) => {
+      if (e.target === browseModal) browseModal.classList.add('hidden');
+    });
+
+    browseTabBoy.addEventListener('click', () => {
+      browseGender = 'boy';
+      browseTabBoy.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-white transition';
+      browseTabGirl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200/75 hover:text-white transition';
+      renderBrowseList();
+    });
+
+    browseTabGirl.addEventListener('click', () => {
+      browseGender = 'girl';
+      browseTabGirl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pink-500 text-white transition';
+      browseTabBoy.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200/75 hover:text-white transition';
+      renderBrowseList();
+    });
+
+    browseSearchInput.addEventListener('input', renderBrowseList);
+
+    // Subtle idle bubbles on load so the ball feels alive immediately
+    window.addEventListener('load', () => {
+      spawnBubbles(6);
+      updateDiscoveredUI();
+      renderFavorites();
+      updateFavButtonUI();
+    });
+  </script>
+</body>
+</html>
