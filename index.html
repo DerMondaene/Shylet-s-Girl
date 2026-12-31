@@ -1617,50 +1617,67 @@
     // =========================================================================
     // MAIN SHAKE & REVEAL SEQUENCE
     // =========================================================================
+    let shakeResetTimer = null;
+
     function triggerShake() {
       if (isShaking) return;
       isShaking = true;
       shakeBtn.disabled = true;
 
-      // 1. Submerge the die & hide etymology text
-      dieWrapper.classList.remove('die-floating', 'die-emerge');
-      dieWrapper.classList.add('die-submerged');
-      etymologyContent.classList.remove('wave-text-reveal');
-      etymologyContent.classList.add('wave-text-hidden');
+      if (shakeResetTimer) clearTimeout(shakeResetTimer);
 
-      // 2. Vigorous physical ball shake + liquid swirl + bubbles + ripples
-      magicBall.classList.remove('shake-animation');
-      void magicBall.offsetWidth;
-      magicBall.classList.add('shake-animation', 'is-shaking');
-      triggerRipples();
-      spawnBubbles(16);
-      playShakeSound();
+      try {
+        // 1. Submerge the die & hide etymology text
+        dieWrapper.classList.remove('die-floating', 'die-emerge');
+        dieWrapper.classList.add('die-submerged');
+        etymologyContent.classList.remove('wave-text-reveal');
+        etymologyContent.classList.add('wave-text-hidden');
 
-      const genderAtShake = currentGender;
-      const picked = pickRandomName(genderAtShake);
+        // 2. Vigorous physical ball shake + liquid swirl + bubbles + ripples
+        magicBall.classList.remove('shake-animation');
+        void magicBall.offsetWidth;
+        magicBall.classList.add('shake-animation', 'is-shaking');
+        triggerRipples();
+        spawnBubbles(16);
+        playShakeSound();
 
-      // 3. After ~1.18s, float the triangle die up & reveal text from the waves
-      setTimeout(() => {
-        magicBall.classList.remove('shake-animation', 'is-shaking');
-        showSpecificName(picked, genderAtShake);
+        const genderAtShake = currentGender;
+        const picked = pickRandomName(genderAtShake);
 
-        // Smooth blur-to-sharp rising wave reveal
-        dieWrapper.classList.remove('die-submerged');
-        void dieWrapper.offsetWidth;
-        dieWrapper.classList.add('die-emerge');
-
-        etymologyContent.classList.remove('wave-text-hidden');
-        void etymologyContent.offsetWidth;
-        etymologyContent.classList.add('wave-text-reveal');
-
-        // Return to gentle floating bob after reveal animation finishes
+        // 3. After ~1.18s, float the triangle die up & reveal text from the waves
         setTimeout(() => {
-          dieWrapper.classList.remove('die-emerge');
-          dieWrapper.classList.add('die-floating');
-          isShaking = false;
-          shakeBtn.disabled = false;
-        }, 1350);
-      }, 1180);
+          magicBall.classList.remove('shake-animation', 'is-shaking');
+          showSpecificName(picked, genderAtShake);
+
+          // Smooth blur-to-sharp rising wave reveal
+          dieWrapper.classList.remove('die-submerged');
+          void dieWrapper.offsetWidth;
+          dieWrapper.classList.add('die-emerge');
+
+          etymologyContent.classList.remove('wave-text-hidden');
+          void etymologyContent.offsetWidth;
+          etymologyContent.classList.add('wave-text-reveal');
+
+          // Return to gentle floating bob after reveal animation finishes
+          setTimeout(() => {
+            dieWrapper.classList.remove('die-emerge');
+            dieWrapper.classList.add('die-floating');
+            isShaking = false;
+            shakeBtn.disabled = false;
+          }, 1350);
+        }, 1180);
+      } catch (e) {
+        console.error('Shake error:', e);
+        isShaking = false;
+        shakeBtn.disabled = false;
+        return;
+      }
+
+      // Safety fallback: ensure button always unlocks even if a tab is backgrounded
+      shakeResetTimer = setTimeout(() => {
+        isShaking = false;
+        shakeBtn.disabled = false;
+      }, 3000);
     }
 
     // =========================================================================
@@ -1686,9 +1703,9 @@
         (acc.z || 0) * (acc.z || 0)
       );
 
-      // Threshold tuned for a deliberate phone shake (~22 m/s²)
+      // Threshold tuned for a natural phone shake (gravity is ~9.8 m/s²)
       const now = Date.now();
-      if (totalAccel > 22 && now - lastShakeTime > 1800) {
+      if (totalAccel > 16 && now - lastShakeTime > 1500) {
         lastShakeTime = now;
         if (navigator.vibrate) {
           navigator.vibrate(45);
