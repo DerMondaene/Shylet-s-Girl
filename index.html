@@ -417,6 +417,17 @@
 
     <!-- Header & Sound Toggle -->
     <header class="w-full flex flex-col items-center text-center mb-5 relative">
+      <button id="motionBtn"
+              type="button"
+              aria-label="Enable shake to roll"
+              title="Enable Shake Sensor"
+              class="absolute left-0 top-0 p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sky-200 transition active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="7" y="3" width="10" height="18" rx="2" ry="2"></rect>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l-1 4 1 4M21 8l1 4-1 4"></path>
+        </svg>
+      </button>
+
       <button id="muteBtn"
               type="button"
               aria-label="Toggle sound effects"
@@ -1176,6 +1187,7 @@
     const cardBadge = document.getElementById('cardBadge');
     const cardZulu = document.getElementById('cardZulu');
     const cardEnglish = document.getElementById('cardEnglish');
+    const motionBtn = document.getElementById('motionBtn');
     const muteBtn = document.getElementById('muteBtn');
     const soundOnIcon = document.getElementById('soundOnIcon');
     const soundOffIcon = document.getElementById('soundOffIcon');
@@ -1656,6 +1668,70 @@
     // =========================================================================
     btnBoy.addEventListener('click', () => setGender('boy'));
     btnGirl.addEventListener('click', () => setGender('girl'));
+
+    // =========================================================================
+    // PHONE SHAKE DETECTION (DeviceMotion API)
+    // =========================================================================
+    let motionEnabled = false;
+    let lastShakeTime = 0;
+
+    function handleDeviceMotion(event) {
+      if (!motionEnabled || isShaking) return;
+      const acc = event.accelerationIncludingGravity || event.acceleration;
+      if (!acc) return;
+
+      const totalAccel = Math.sqrt(
+        (acc.x || 0) * (acc.x || 0) +
+        (acc.y || 0) * (acc.y || 0) +
+        (acc.z || 0) * (acc.z || 0)
+      );
+
+      // Threshold tuned for a deliberate phone shake (~22 m/s²)
+      const now = Date.now();
+      if (totalAccel > 22 && now - lastShakeTime > 1800) {
+        lastShakeTime = now;
+        if (navigator.vibrate) {
+          navigator.vibrate(45);
+        }
+        triggerShake();
+      }
+    }
+
+    async function toggleMotionSensor() {
+      if (motionEnabled) {
+        motionEnabled = false;
+        window.removeEventListener('devicemotion', handleDeviceMotion);
+        motionBtn.classList.remove('bg-sky-500/35', 'border-sky-300/60', 'text-sky-100');
+        motionBtn.classList.add('bg-white/10', 'border-white/15', 'text-sky-200');
+        showToast('Handy-Schütteln deaktiviert');
+        return;
+      }
+
+      if (typeof DeviceMotionEvent === 'undefined') {
+        showToast('Schüttel-Sensor auf diesem Gerät nicht verfügbar');
+        return;
+      }
+
+      try {
+        // iOS 13+ requires explicit user permission
+        if (typeof DeviceMotionEvent.requestPermission === 'function') {
+          const response = await DeviceMotionEvent.requestPermission();
+          if (response !== 'granted') {
+            showToast('Bewegungszugriff nicht erlaubt');
+            return;
+          }
+        }
+        motionEnabled = true;
+        window.addEventListener('devicemotion', handleDeviceMotion);
+        motionBtn.classList.remove('bg-white/10', 'border-white/15', 'text-sky-200');
+        motionBtn.classList.add('bg-sky-500/35', 'border-sky-300/60', 'text-sky-100');
+        showToast('📱 Schüttel-Modus aktiv! Schüttle dein Handy.');
+      } catch (e) {
+        showToast('Sensor konnte nicht aktiviert werden');
+      }
+    }
+
+    motionBtn.addEventListener('click', toggleMotionSensor);
 
     shakeBtn.addEventListener('click', triggerShake);
     magicBall.addEventListener('click', triggerShake);
